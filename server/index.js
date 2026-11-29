@@ -41,7 +41,7 @@ app.get("/api/health", (req, res) => {
     status: "ok",
     app: "Label Lens API",
     geminiConfigured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== "your_gemini_api_key_here"),
-    model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+    model: process.env.GEMINI_MODEL || "gemini-3.5-flash",
     timestamp: new Date().toISOString()
   });
 });
@@ -141,5 +141,5 @@ app.use((req, res) => {
 app.listen(PORT, () => {
   console.log(`Label Lens server running on http://localhost:${PORT}`);
   console.log(`Gemini Key configured: ${Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== "your_gemini_api_key_here")}`);
-  console.log(`Default Model: ${process.env.GEMINI_MODEL || "gemini-2.5-flash"}`);
+  console.log(`Default Model: ${process.env.GEMINI_MODEL || "gemini-3.5-flash"}`);
 });

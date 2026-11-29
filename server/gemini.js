@@ -1,7 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 import { responseSchema } from "./schema.js";
 
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash";
+const FALLBACK_MODELS = ["gemini-3.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash"];
 
 function getMockDemoData(profile = "general", language = "en") {
   const isMs = language === "ms";
@@ -195,7 +196,7 @@ export async function analyzeLabelImage({ imageBuffer, mimeType, profile, allerg
     return getMockDemoData(profile, language);
   }
 
-  const modelName = process.env.GEMINI_MODEL || DEFAULT_MODEL;
+  const primaryModel = process.env.GEMINI_MODEL || DEFAULT_MODEL;
   const ai = new GoogleGenAI({ apiKey });
 
   const promptText = `
@@ -226,42 +227,60 @@ Model Rules:
 
   const base64Data = imageBuffer.toString("base64");
 
-  const response = await ai.models.generateContent({
-    model: modelName,
-    contents: [
-      {
-        role: "user",
-        parts: [
+  // Models to attempt: primary model first, followed by fallbacks if deprecated or unavailable
+  const candidateModels = Array.from(new Set([primaryModel, ...FALLBACK_MODELS]));
+  let lastError = null;
+
+  for (const modelToTry of candidateModels) {
+    try {
+      console.log(`[Gemini] Attempting label analysis using model: ${modelToTry}`);
+
+      const response = await ai.models.generateContent({
+        model: modelToTry,
+        contents: [
           {
-            inlineData: {
-              mimeType: mimeType || "image/jpeg",
-              data: base64Data
-            }
-          },
-          {
-            text: promptText
+            role: "user",
+            parts: [
+              {
+                inlineData: {
+                  mimeType: mimeType || "image/jpeg",
+                  data: base64Data
+                }
+              },
+              {
+                text: promptText
+              }
+            ]
           }
-        ]
+        ],
+        config: {
+          systemInstruction:
+            "You are a careful, trustworthy food label reader. Extract only what is clearly visible; return null for unreadable values; never invent numbers. It is always better to indicate uncertainty than give a wrong answer. This is general guidance, not medical advice.",
+          responseMimeType: "application/json",
+          responseSchema: responseSchema,
+          temperature: 0.1
+        }
+      });
+
+      const rawText = response.text;
+      if (!rawText) {
+        throw new Error("No response received from Gemini model " + modelToTry);
       }
-    ],
-    config: {
-      systemInstruction:
-        "You are a careful, trustworthy food label reader. Extract only what is clearly visible; return null for unreadable values; never invent numbers. It is always better to indicate uncertainty than give a wrong answer. This is general guidance, not medical advice.",
-      responseMimeType: "application/json",
-      responseSchema: responseSchema,
-      temperature: 0.1
+
+      const parsed = JSON.parse(rawText);
+      console.log(`[Gemini] Successfully analyzed with model: ${modelToTry}`);
+      return parsed;
+    } catch (err) {
+      console.warn(`[Gemini] Model ${modelToTry} attempt failed: ${err.message?.slice(0, 160)}`);
+      lastError = err;
+
+      // If it is an auth error (invalid key), do not cycle models
+      if (err.message?.includes("API_KEY_INVALID") || err.message?.includes("PERMISSION_DENIED")) {
+        throw err;
+      }
+      // Otherwise continue to next fallback model
     }
-  });
-
-  const rawText = response.text;
-  if (!rawText) {
-    throw new Error("No response received from Gemini.");
   }
 
-  try {
-    return JSON.parse(rawText);
-  } catch (err) {
-    console.error("Failed to parse Gemini JSON output:", rawText);
-    throw new Error("Invalid structured output from Gemini: " + err.message);
-  }
+  throw new Error(`All Gemini candidate models failed. Last error: ${lastError?.message}`);
 }
