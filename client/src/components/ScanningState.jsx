@@ -53,10 +53,19 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
   const currentStep = steps[stepIndex];
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+    <div className="animate-fade-in" style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
       {/* Label Preview Card with Animated Scanning Beam & Radar Pulse */}
       <section aria-label="Label preview being scanned">
         <div className="card" style={{ padding: "16px" }}>
+          {/* Top Live Indicator */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px", padding: "0 4px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", fontWeight: 700, letterSpacing: "0.5px", color: "var(--primary)" }}>
+              <span className="live-pulse-dot" />
+              <span>{language === "ms" ? "IMBASAN PINTAR GEMINI AI" : "AI FOOD VISION ANALYSIS"}</span>
+            </div>
+            <div className="dual-ring-spinner-sm" style={{ filter: "hue-rotate(90deg)" }} />
+          </div>
+
           <div
             style={{
               position: "relative",
@@ -94,7 +103,7 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
               style={{
                 position: "absolute",
                 inset: 0,
-                backgroundColor: "rgba(31, 41, 51, 0.2)",
+                backgroundColor: "rgba(31, 41, 51, 0.25)",
                 pointerEvents: "none"
               }}
             />
@@ -117,13 +126,59 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
               }}
             />
 
+            {/* Trailing Laser Glow Sweep */}
+            <div
+              aria-hidden="true"
+              className="animate-laser-sweep"
+              style={{
+                position: "absolute",
+                left: "8px",
+                right: "8px",
+                top: "0",
+                height: "40px",
+                background: "linear-gradient(180deg, rgba(46, 204, 113, 0.35) 0%, rgba(46, 204, 113, 0) 100%)",
+                pointerEvents: "none",
+                zIndex: 2
+              }}
+            />
+
+            {/* Center Focus Reticle / Crosshair */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                width: "44px",
+                height: "44px",
+                border: "1.5px dashed rgba(255, 255, 255, 0.7)",
+                borderRadius: "50%",
+                pointerEvents: "none",
+                zIndex: 2,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center"
+              }}
+            >
+              <div
+                style={{
+                  width: "6px",
+                  height: "6px",
+                  borderRadius: "50%",
+                  backgroundColor: "#2ECC71",
+                  boxShadow: "0 0 10px #2ECC71"
+                }}
+              />
+            </div>
+
             {/* Corner Framing Guides */}
             <div
               aria-hidden="true"
               style={{
                 position: "absolute",
                 inset: "14px",
-                border: "2px solid rgba(255, 255, 255, 0.7)",
+                border: "2px solid rgba(255, 255, 255, 0.75)",
                 borderRadius: "var(--radius-sm)",
                 pointerEvents: "none",
                 zIndex: 1
@@ -160,7 +215,8 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
 
       {/* Progress & Live Checklist Card */}
       <section aria-live="polite" className="card" style={{ gap: "20px" }}>
-        <div style={{ textAlign: "center", display: "flex", flexDirection: "column", gap: "6px" }}>
+        <div style={{ textAlign: "center", display: "flex", flexDirection: "column", gap: "10px", alignItems: "center" }}>
+          <div className="dual-ring-spinner" />
           <h2 className="text-headline-md" style={{ color: "var(--text)" }}>
             {language === "ms" ? "Sedang Menganalisis Label..." : "Reading Your Label..."}
           </h2>
@@ -169,7 +225,7 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
           </p>
         </div>
 
-        {/* Progress Bar with Gradient */}
+        {/* Progress Bar with Shimmer Animation */}
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           <div
             role="progressbar"
@@ -185,11 +241,11 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
             }}
           >
             <div
+              className="animate-progress-shimmer"
               style={{
                 height: "100%",
                 width: `${currentStep.percent}%`,
                 borderRadius: "var(--radius-pill)",
-                background: "linear-gradient(90deg, #1F6F4A, #2ECC71)",
                 transition: "width 500ms cubic-bezier(0.4, 0, 0.2, 1)"
               }}
             />
@@ -209,7 +265,7 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
           </div>
         </div>
 
-        {/* Step Checklist */}
+        {/* Step Checklist with Animated Activity Spinner on Current Step */}
         <div
           style={{
             display: "flex",
@@ -234,11 +290,12 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
                   fontSize: "14px",
                   color: isDone ? "var(--green-text)" : isCurrent ? "var(--text)" : "var(--muted)",
                   fontWeight: isCurrent ? 600 : 400,
-                  opacity: isDone || isCurrent ? 1 : 0.6
+                  opacity: isDone || isCurrent ? 1 : 0.6,
+                  transition: "color 200ms ease, opacity 200ms ease"
                 }}
               >
                 <span
-                  className="material-symbols-outlined text-[18px]"
+                  className={`material-symbols-outlined text-[18px] ${isCurrent ? "animate-spin" : ""}`}
                   style={{
                     color: isDone ? "var(--green-text)" : isCurrent ? "var(--primary)" : "var(--muted)"
                   }}

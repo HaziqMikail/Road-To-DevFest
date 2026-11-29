@@ -551,30 +551,209 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding-top: 0;
 }
 
-/* Scanning Beam Animation */
-@keyframes scanBeam {
-  0% {
-    transform: translateY(12px);
-    opacity: 0.3;
+/* Scanning Beam & Loading Animations */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 0.9s linear infinite;
+  display: inline-block;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
   }
   50% {
-    transform: translateY(260px);
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes liveDotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(46, 204, 113, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+  }
+}
+
+.live-pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #2ECC71;
+  display: inline-block;
+  animation: liveDotPulse 1.6s infinite;
+}
+
+@keyframes progressBarShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-progress-shimmer {
+  background: linear-gradient(
+    90deg,
+    #1F6F4A 0%,
+    #2ECC71 30%,
+    #68D391 50%,
+    #2ECC71 70%,
+    #1F6F4A 100%
+  );
+  background-size: 200% 100%;
+  animation: progressBarShimmer 2.2s linear infinite;
+}
+
+@keyframes radarWave {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  60% {
+    transform: scale(1.6);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.radar-wave-1 {
+  animation: radarWave 2.8s cubic-bezier(0.1, 0.5, 0.3, 1) infinite;
+}
+
+.radar-wave-2 {
+  animation: radarWave 2.8s cubic-bezier(0.1, 0.5, 0.3, 1) infinite 1.4s;
+}
+
+@keyframes scanBeam {
+  0% {
+    transform: translateY(8px);
+    opacity: 0.6;
+  }
+  48% {
+    transform: translateY(270px);
+    opacity: 1;
+  }
+  52% {
+    transform: translateY(270px);
     opacity: 1;
   }
   100% {
-    transform: translateY(12px);
-    opacity: 0.3;
+    transform: translateY(8px);
+    opacity: 0.6;
   }
 }
 
 .animate-scan-beam {
-  animation: scanBeam 2.2s ease-in-out infinite;
+  animation: scanBeam 2.4s ease-in-out infinite;
+}
+
+@keyframes laserSweepGlow {
+  0% {
+    transform: translateY(0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(240px);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0.15;
+  }
+}
+
+.animate-laser-sweep {
+  animation: laserSweepGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 300ms ease-out forwards;
+}
+
+/* Dual Ring Spinner Component */
+.dual-ring-spinner {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  position: relative;
+}
+
+.dual-ring-spinner::after {
+  content: " ";
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin: 4px;
+  border-radius: 50%;
+  border: 3.5px solid var(--primary-tint);
+  border-color: var(--primary) transparent var(--accent) transparent;
+  animation: spin 1s cubic-bezier(0.55, 0.25, 0.25, 0.7) infinite;
+}
+
+.dual-ring-spinner-sm {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  position: relative;
+  vertical-align: middle;
+}
+
+.dual-ring-spinner-sm::after {
+  content: " ";
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 2px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-color: #ffffff transparent #ffffff transparent;
+  animation: spin 0.8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-scan-beam {
-    animation: none;
-    transform: translateY(140px);
+  .animate-scan-beam,
+  .animate-spin,
+  .animate-progress-shimmer,
+  .radar-wave-1,
+  .radar-wave-2,
+  .animate-laser-sweep,
+  .animate-pulse-glow {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

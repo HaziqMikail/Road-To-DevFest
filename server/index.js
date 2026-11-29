@@ -126,9 +126,34 @@ app.post("/api/analyze", handleUpload, async (req, res) => {
       });
     }
 
+    if (errorMessage.includes("502") || errorMessage.includes("Bad Gateway")) {
+      return res.status(502).json({
+        error: "Upstream AI gateway error. Please try again in a few moments.",
+        code: "BAD_GATEWAY"
+      });
+    }
+
+    if (errorMessage.includes("503") || errorMessage.includes("high demand") || errorMessage.includes("Service Unavailable")) {
+      return res.status(503).json({
+        error: "Gemini AI service is temporarily experiencing high traffic. Please retry in a few moments.",
+        code: "SERVICE_UNAVAILABLE"
+      });
+    }
+
     return res.status(500).json({
       error: error.message || "Failed to analyze food label.",
       code: "SERVER_ERROR"
+    });
+  }
+});
+
+// Global unhandled error handler middleware
+app.use((err, req, res, next) => {
+  console.error("[Unhandled Server Error]", err);
+  if (!res.headersSent) {
+    res.status(500).json({
+      error: "Internal server error occurred.",
+      code: "INTERNAL_ERROR"
     });
   }
 });
@@ -138,8 +163,12 @@ app.use((req, res) => {
   res.status(404).json({ error: "Endpoint not found." });
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, "0.0.0.0", () => {
   console.log(`Label Lens server running on http://localhost:${PORT}`);
   console.log(`Gemini Key configured: ${Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== "your_gemini_api_key_here")}`);
   console.log(`Default Model: ${process.env.GEMINI_MODEL || "gemini-3.5-flash"}`);
 });
+
+// Ensure keepAlive timeout is longer than proxy timeout (60s) to prevent ECONNRESET/502
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;

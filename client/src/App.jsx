@@ -22,6 +22,7 @@ export default function App() {
   const [previewUrl, setPreviewUrl] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   // Clean up object URLs
   useEffect(() => {
@@ -45,8 +46,9 @@ export default function App() {
   };
 
   const handleAnalyze = async () => {
-    if (!imageFile) return;
+    if (!imageFile || isAnalyzing) return;
 
+    setIsAnalyzing(true);
     setError(null);
     setScreen("scanning");
 
@@ -67,8 +69,13 @@ export default function App() {
       }
     } catch (err) {
       console.error("Analysis error:", err);
-      setError(err.message || "Failed to analyze label. Please check server connection.");
+      setError({
+        message: err.message || "Failed to analyze label. Please check server connection.",
+        code: err.code || "UNKNOWN_ERROR"
+      });
       setScreen("home");
+    } finally {
+      setIsAnalyzing(false);
     }
   };
 
@@ -91,41 +98,90 @@ export default function App() {
         {error && (
           <div
             role="alert"
+            className="animate-fade-in"
             style={{
               backgroundColor: "var(--red-bg)",
               color: "var(--red-text)",
-              border: "1px solid #F5C6CB",
-              padding: "14px 18px",
+              border: "1.5px solid #F5C6CB",
+              padding: "16px 18px",
               borderRadius: "var(--radius-btn)",
               fontSize: "14px",
               fontWeight: 500,
               display: "flex",
-              alignItems: "flex-start",
-              justifyContent: "space-between",
-              gap: "12px",
-              boxShadow: "0 2px 8px rgba(179, 38, 30, 0.12)"
+              flexDirection: "column",
+              gap: "10px",
+              boxShadow: "0 2px 12px rgba(179, 38, 30, 0.12)"
             }}
           >
-            <div style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
-              <span className="material-symbols-outlined text-[22px]" style={{ flexShrink: 0, marginTop: "1px" }}>
-                error
-              </span>
-              <span>{error}</span>
+            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px" }}>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
+                <span className="material-symbols-outlined text-[22px]" style={{ flexShrink: 0, marginTop: "1px" }}>
+                  error
+                </span>
+                <div>
+                  <div style={{ fontWeight: 600, marginBottom: "2px" }}>
+                    {language === "ms" ? "Ralat Analisis Label" : "Label Analysis Error"}
+                  </div>
+                  <div>{typeof error === "string" ? error : error.message}</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setError(null)}
+                aria-label="Dismiss error"
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "var(--red-text)",
+                  cursor: "pointer",
+                  padding: "2px",
+                  display: "flex"
+                }}
+              >
+                <span className="material-symbols-outlined text-[18px]">close</span>
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setError(null)}
-              aria-label="Dismiss error"
-              style={{
-                background: "none",
-                border: "none",
-                color: "var(--red-text)",
-                cursor: "pointer",
-                padding: "2px"
-              }}
-            >
-              <span className="material-symbols-outlined text-[18px]">close</span>
-            </button>
+
+            {/* Troubleshooting Help & Quick Retry */}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", paddingTop: "6px", borderTop: "1px solid rgba(179, 38, 30, 0.15)" }}>
+              <div style={{ fontSize: "12px", opacity: 0.9 }}>
+                {error?.code === "BACKEND_OFFLINE" || error?.code === "NETWORK_ERROR" ? (
+                  <span>
+                    💡 {language === "ms"
+                      ? "Jalankan 'npm run dev' di terminal untuk memulakan pelayan backend & frontend serentak."
+                      : "Tip: Run 'npm run dev' in terminal to run both backend & frontend together."}
+                  </span>
+                ) : (
+                  <span>
+                    💡 {language === "ms" ? "Pastikan foto jelas dan terang." : "Tip: Ensure label photo is well-lit and clear."}
+                  </span>
+                )}
+              </div>
+
+              {imageFile && (
+                <button
+                  type="button"
+                  onClick={handleAnalyze}
+                  disabled={isAnalyzing}
+                  style={{
+                    backgroundColor: "var(--red-text)",
+                    color: "#ffffff",
+                    border: "none",
+                    borderRadius: "var(--radius-pill)",
+                    padding: "6px 14px",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px"
+                  }}
+                >
+                  <span className="material-symbols-outlined text-[14px]">refresh</span>
+                  <span>{language === "ms" ? "Cuba Semula" : "Retry Now"}</span>
+                </button>
+              )}
+            </div>
           </div>
         )}
 
@@ -158,10 +214,19 @@ export default function App() {
                   type="button"
                   className="btn-primary"
                   onClick={handleAnalyze}
-                  disabled={!imageFile}
+                  disabled={!imageFile || isAnalyzing}
                 >
-                  <span className="material-symbols-outlined text-[20px]">document_scanner</span>
-                  <span>{language === "ms" ? "Analisis Label Sekarang" : "Analyze Food Label"}</span>
+                  {isAnalyzing ? (
+                    <>
+                      <span className="dual-ring-spinner-sm" />
+                      <span>{language === "ms" ? "Sedang Menyediakan..." : "Preparing Analysis..."}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="material-symbols-outlined text-[20px]">document_scanner</span>
+                      <span>{language === "ms" ? "Analisis Label Sekarang" : "Analyze Food Label"}</span>
+                    </>
+                  )}
                 </button>
                 {!imageFile && (
                   <p style={{ fontSize: "12px", color: "var(--muted)", textAlign: "center", marginTop: "8px" }}>
@@ -203,7 +268,28 @@ export default function App() {
 
         {/* 4. RESULTS SCREEN - Responsive 2-Column Desktop Grid */}
         {screen === "results" && result && (
-          <main style={{ display: "flex", flexDirection: "column", gap: "24px", flex: 1 }}>
+          <main className="animate-fade-in" style={{ display: "flex", flexDirection: "column", gap: "24px", flex: 1 }}>
+            {/* Fallback Notice Banner if present */}
+            {result._fallbackNotice && (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  padding: "10px 16px",
+                  borderRadius: "var(--radius-btn)",
+                  backgroundColor: "var(--yellow-bg)",
+                  color: "var(--yellow-text)",
+                  fontSize: "13px",
+                  fontWeight: 500,
+                  border: "1px solid #FFEBAA"
+                }}
+              >
+                <span className="material-symbols-outlined text-[18px]">info</span>
+                <span>{result._fallbackNotice}</span>
+              </div>
+            )}
+
             {/* Product Title Bar */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px" }}>
               <div>
