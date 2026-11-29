@@ -1,5 +1,19 @@
 import React from "react";
 
+export function formatServingSize(size, language) {
+  if (!size) return "";
+  if (language !== "ms") return size;
+  return size
+    .replace(/\bcups?\b/gi, "cawan")
+    .replace(/\bservings?\b/gi, "hidangan")
+    .replace(/\bpieces?\b|\bpcs\b/gi, "keping")
+    .replace(/\btablespoons?\b|\btbsp\b/gi, "sudu besar")
+    .replace(/\bteaspoons?\b|\btsp\b/gi, "sudu teh")
+    .replace(/\bbottles?\b/gi, "botol")
+    .replace(/\bbars?\b/gi, "bar")
+    .replace(/\bpacks?\b|\bpackages?\b/gi, "pek");
+}
+
 export function SugarSpoons({ sugarsG, servingSize, language }) {
   if (sugarsG === null || sugarsG === undefined) {
     return null;
@@ -22,7 +36,7 @@ export function SugarSpoons({ sugarsG, servingSize, language }) {
           </h2>
           {servingSize && (
             <span className="text-caption tabular-nums" style={{ color: "var(--muted)" }}>
-              {servingSize} {language === "ms" ? "hidangan" : "serving"}
+              {formatServingSize(servingSize, language)}
             </span>
           )}
         </div>

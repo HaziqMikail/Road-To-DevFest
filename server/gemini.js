@@ -193,6 +193,77 @@ function getMockDemoData(profile = "general", language = "en") {
   };
 }
 
+function ensureMalayResponse(data) {
+  if (!data) return data;
+
+  const msPhrases = {
+    "no swap needed; this nutritional profile is well-balanced.":
+      "Tiada pertukaran diperlukan; profil pemakanan ini sudah seimbang.",
+    "no swap needed":
+      "Tiada pertukaran diperlukan; produk ini merupakan pilihan yang baik.",
+    "this product is already a great nutritional choice!":
+      "Produk ini sudah merupakan pilihan yang sihat!",
+    "no ingredients list is visible on the label to check for animal-derived products or alcohol.":
+      "Tiada senarai ramuan kelihatan pada label untuk menyemak bahan berasaskan haiwan atau alkohol.",
+    "no ingredients list is visible on the label to check for animal-derived products or alcohol":
+      "Tiada senarai ramuan kelihatan pada label untuk menyemak bahan berasaskan haiwan atau alkohol.",
+    "no food label or readable text was found in the provided image.":
+      "Tiada label makanan atau teks jelas dikesan pada foto ini.",
+    "no readable food label detected in the image.":
+      "Tiada label makanan yang boleh dibaca dikesan dalam foto ini."
+  };
+
+  const translatePhrase = (str) => {
+    if (!str) return str;
+    const lower = str.trim().toLowerCase();
+    if (msPhrases[lower]) return msPhrases[lower];
+
+    return str
+      .replace(/no swap needed[;,]?\s*this nutritional profile is well-balanced\.?/gi,
+        "Tiada pertukaran diperlukan; profil pemakanan ini sudah seimbang.")
+      .replace(/no swap needed\.?/gi, "Tiada pertukaran diperlukan.")
+      .replace(/Good balance of dietary fiber \((\d+g)\) and protein \((\d+g)\) with low saturated fat and moderate sodium\.?/gi,
+        "Keseimbangan baik antara serat diet ($1) dan protein ($2) dengan lemak tepu rendah dan natrium sederhana.")
+      .replace(/Good balance of/gi, "Keseimbangan baik antara")
+      .replace(/dietary fiber/gi, "serat pemakanan")
+      .replace(/saturated fat/gi, "lemak tepu")
+      .replace(/moderate sodium/gi, "natrium sederhana")
+      .replace(/high sodium/gi, "natrium tinggi")
+      .replace(/low sodium/gi, "rendah natrium")
+      .replace(/high sugar/gi, "gula tinggi")
+      .replace(/low sugar/gi, "gula rendah")
+      .replace(/with low/gi, "dengan rendah")
+      .replace(/with moderate/gi, "dengan sederhana")
+      .replace(/per serving/gi, "setiap hidangan")
+      .replace(/No ingredients list is visible on the label to check for animal-derived products or alcohol\.?/gi,
+        "Tiada senarai ramuan kelihatan pada label untuk menyemak bahan berasaskan haiwan atau alkohol.");
+  };
+
+  if (data.verdict) {
+    if (data.verdict.summary) data.verdict.summary = translatePhrase(data.verdict.summary);
+    if (data.verdict.swap) data.verdict.swap = translatePhrase(data.verdict.swap);
+  }
+
+  if (data.halalCheck && data.halalCheck.note) {
+    data.halalCheck.note = translatePhrase(data.halalCheck.note);
+  }
+
+  if (data.nutrition && data.nutrition.servingSize) {
+    data.nutrition.servingSize = data.nutrition.servingSize
+      .replace(/\bcups?\b/gi, "cawan")
+      .replace(/\bservings?\b/gi, "hidangan")
+      .replace(/\bpieces?\b|\bpcs\b/gi, "keping")
+      .replace(/\btablespoons?\b|\btbsp\b/gi, "sudu besar")
+      .replace(/\bteaspoons?\b|\btsp\b/gi, "sudu teh")
+      .replace(/\bbottles?\b/gi, "botol")
+      .replace(/\bbars?\b/gi, "bar")
+      .replace(/\bpacks?\b|\bpackages?\b/gi, "pek");
+  }
+
+  data.disclaimer = "Panduan am sahaja, bukan nasihat perubatan.";
+  return data;
+}
+
 export async function analyzeLabelImage({ imageBuffer, mimeType, profile, allergies, language = "en" }) {
   const apiKey = process.env.GEMINI_API_KEY;
 
@@ -286,7 +357,7 @@ Model Rules:
 
       const parsed = JSON.parse(rawText);
       console.log(`[Gemini] Successfully analyzed with model: ${modelToTry}`);
-      return parsed;
+      return language === "ms" ? ensureMalayResponse(parsed) : parsed;
     } catch (err) {
       console.warn(`[Gemini] Model ${modelToTry} attempt failed: ${err.message?.slice(0, 160)}`);
       lastError = err;

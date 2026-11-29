@@ -604,27 +604,25 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 @keyframes progressStripes {
   0% {
-    background-position: 36px 0;
+    background-position: 0 0;
   }
   100% {
-    background-position: 0 0;
+    background-position: 40px 0;
   }
 }
 
 .animate-progress-stripes {
-  background-color: var(--primary);
-  background-image: linear-gradient(
+  background-color: #1F6F4A;
+  background-image: repeating-linear-gradient(
     45deg,
-    rgba(255, 255, 255, 0.28) 25%,
-    transparent 25%,
-    transparent 50%,
-    rgba(255, 255, 255, 0.28) 50%,
-    rgba(255, 255, 255, 0.28) 75%,
-    transparent 75%,
-    transparent
+    rgba(255, 255, 255, 0.35) 0,
+    rgba(255, 255, 255, 0.35) 12px,
+    transparent 12px,
+    transparent 24px
   );
-  background-size: 28px 28px;
+  background-size: 40px 40px;
   animation: progressStripes 0.75s linear infinite;
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.4);
 }
 
 @keyframes progressBarShimmer {

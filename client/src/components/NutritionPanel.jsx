@@ -93,7 +93,17 @@ export function NutritionPanel({ nutrition, language }) {
           </h2>
           {nutrition.servingSize ? (
             <span className="text-caption tabular-nums" style={{ color: "var(--muted)" }}>
-              {nutrition.servingSize}
+              {language === "ms"
+                ? nutrition.servingSize
+                    .replace(/\bcups?\b/gi, "cawan")
+                    .replace(/\bservings?\b/gi, "hidangan")
+                    .replace(/\bpieces?\b|\bpcs\b/gi, "keping")
+                    .replace(/\btablespoons?\b|\btbsp\b/gi, "sudu besar")
+                    .replace(/\bteaspoons?\b|\btsp\b/gi, "sudu teh")
+                    .replace(/\bbottles?\b/gi, "botol")
+                    .replace(/\bbars?\b/gi, "bar")
+                    .replace(/\bpacks?\b|\bpackages?\b/gi, "pek")
+                : nutrition.servingSize}
             </span>
           ) : (
             <span className="text-caption" style={{ color: "var(--muted)", fontStyle: "italic" }}>

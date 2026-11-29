@@ -13,6 +13,10 @@ const COMMON_VERDICTS_MS = {
     "Pilihan seimbang! Tinggi serat (6g), rendah gula (4g), tiada perasa tiruan.",
   "this product is already a great nutritional choice!":
     "Produk ini sudah merupakan pilihan yang sihat!",
+  "no swap needed; this nutritional profile is well-balanced.":
+    "Tiada pertukaran diperlukan; profil pemakanan ini sudah seimbang.",
+  "no swap needed":
+    "Tiada pertukaran diperlukan; produk ini merupakan pilihan yang baik.",
   "no food label or readable text was found in the provided image.":
     "Tiada label makanan atau teks jelas dikesan pada foto ini.",
   "no readable food label detected in the image.":
@@ -24,7 +28,31 @@ const COMMON_VERDICTS_MS = {
 function translateText(text, language) {
   if (language !== "ms" || !text) return text;
   const lower = text.trim().toLowerCase();
-  return COMMON_VERDICTS_MS[lower] || text;
+  if (COMMON_VERDICTS_MS[lower]) return COMMON_VERDICTS_MS[lower];
+
+  // Regex pattern matching for Gemini variations
+  if (/no swap needed/i.test(text)) {
+    return "Tiada pertukaran diperlukan; profil pemakanan ini sudah seimbang.";
+  }
+
+  // Dynamic sentence translation for balance/nutrition phrases
+  let translated = text
+    .replace(/Good balance of dietary fiber \((\d+g)\) and protein \((\d+g)\) with low saturated fat and moderate sodium\.?/i,
+      "Keseimbangan baik antara serat diet ($1) dan protein ($2) dengan lemak tepu rendah dan natrium sederhana.")
+    .replace(/Good balance of/gi, "Keseimbangan baik antara")
+    .replace(/dietary fiber/gi, "serat pemakanan")
+    .replace(/saturated fat/gi, "lemak tepu")
+    .replace(/moderate sodium/gi, "natrium sederhana")
+    .replace(/low sodium/gi, "rendah natrium")
+    .replace(/high sodium/gi, "tinggi natrium")
+    .replace(/high sugar/gi, "gula tinggi")
+    .replace(/low sugar/gi, "gula rendah")
+    .replace(/with low/gi, "dengan rendah")
+    .replace(/with moderate/gi, "dengan sederhana")
+    .replace(/per serving/gi, "setiap hidangan")
+    .replace(/is well-balanced/gi, "adalah seimbang");
+
+  return translated;
 }
 
 export function VerdictCard({ verdict, language }) {
