@@ -163,7 +163,20 @@ app.use((err, req, res, next) => {
   }
 });
 
-// 404 handler
+// Serve static client assets if client/dist exists (production / container)
+const clientDistPath = path.resolve(__dirname, "../client/dist");
+app.use(express.static(clientDistPath));
+
+// SPA wildcard fallback (for client routes, skipping /api routes)
+app.get("*", (req, res, next) => {
+  if (req.path.startsWith("/api/")) return next();
+  const indexPath = path.join(clientDistPath, "index.html");
+  res.sendFile(indexPath, (err) => {
+    if (err) next();
+  });
+});
+
+// 404 handler for unmatched API routes
 app.use((req, res) => {
   res.status(404).json({ error: "Endpoint not found." });
 });
