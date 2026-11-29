@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Label Lens — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0c0686a480a4c124===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6F4A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#17583A',
+        'primary-tint': '#EAF3EE',
+        'on-primary-tint': '#1F6F4A',
+        'accent': '#F4A340',
+        'on-accent': '#1F2933',
+        'surface': '#FAF7F2',
+        'on-surface': '#1F2933',
+        'on-surface-muted': '#5B6770',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1F2933',
+        'outline': '#E4DED3',
+        'verdict-green': '#E6F4EA',
+        'on-verdict-green': '#1B6B2E',
+        'verdict-yellow': '#FFF3D1',
+        'on-verdict-yellow': '#8A5A00',
+        'verdict-red': '#FCE8E6',
+        'on-verdict-red': '#B3261E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'label-md': ['16px', { lineHeight: '22px', fontWeight: '500' }],
+        'caption': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'scan-beam': '2200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'scan-beam': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'scan-beam': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen bg-surface text-on-surface flex flex-col items-center">
+    <div class="w-full max-w-md mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg flex-1">
+
+      <!-- Header -->
+      <header class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm" aria-hidden="true">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+                <path d="M11 8c1.8 0 3 1.2 3 3-1.8 0-3-1.2-3-3z"></path>
+              </svg>
+            </div>
+            <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Label Lens</h1>
+          </div>
+
+          <!-- Language Toggle EN / BM -->
+          <div class="inline-flex items-center rounded-full bg-surface-card border border-outline p-1" role="group" aria-label="Language">
+            <button type="button" data-lang="EN" aria-pressed="true" class="lang-btn min-h-[44px] min-w-[44px] px-3 rounded-full bg-primary text-on-primary font-label text-caption font-semibold transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">EN</button>
+            <button type="button" data-lang="BM" aria-pressed="false" class="lang-btn min-h-[44px] min-w-[44px] px-3 rounded-full bg-transparent text-on-surface-muted font-label text-caption font-semibold hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">BM</button>
+          </div>
+        </div>
+
+        <p class="font-body text-body-lg text-on-surface-muted text-pretty" data-design-text-token="body-lg">
+          Snap a food label. Get an honest verdict.
+        </p>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex flex-col gap-gutter-lg flex-1">
+
+        <!-- Upload Area Card -->
+        <section aria-label="Upload food label">
+          <div class="bg-surface-card rounded-lg border-2 border-dashed border-outline p-gutter-lg shadow-[0_4px_16px_rgba(31,41,51,0.06)] flex flex-col items-center text-center gap-gutter-md">
+            <div class="w-16 h-16 rounded-full bg-primary-tint text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[32px]" aria-hidden="true">photo_camera</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+                Scan nutrition &amp; ingredients
+              </h2>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Point your camera at the back of any packaged food or choose a photo from your phone.
+              </p>
+            </div>
+
+            <div class="w-full flex flex-col gap-gutter-sm">
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[48px] px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-sm hover:bg-primary-hover active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+                <span data-design-text-token="label-lg">Take photo</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full min-h-[48px] px-gutter-lg py-3 rounded-md bg-surface-card text-primary border border-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-primary-tint active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload</span>
+                <span data-design-text-token="label-lg">Upload image</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile Selector -->
+        <section aria-labelledby="profile-heading" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <h2 id="profile-heading" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+              Who is this for?
+            </h2>
+            <span class="font-body text-caption text-on-surface-muted" data-design-text-token="caption">Select a profile</span>
+          </div>
+
+          <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Health profile">
+            <!-- COMPONENT: chip-filter -->
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="profile-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-card text-on-surface border border-outline font-label text-label-md inline-flex items-center gap-gutter-xs hover:bg-primary-tint hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span data-design-text-token="label-md">General</span>
+            </button>
+
+            <!-- COMPONENT: chip-filter-selected -->
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="profile-chip min-h-[44px] px-4 py-2 rounded-full bg-primary text-on-primary border border-primary font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              <span data-design-text-token="label-md">Diabetic-friendly</span>
+            </button>
+
+            <!-- COMPONENT: chip-filter -->
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="profile-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-card text-on-surface border border-outline font-label text-label-md inline-flex items-center gap-gutter-xs hover:bg-primary-tint hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span data-design-text-token="label-md">Child</span>
+            </button>
+
+            <!-- COMPONENT: chip-filter -->
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="profile-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-card text-on-surface border border-outline font-label text-label-md inline-flex items-center gap-gutter-xs hover:bg-primary-tint hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span data-design-text-token="label-md">Low sodium</span>
+            </button>
+
+            <!-- COMPONENT: chip-filter -->
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="profile-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-card text-on-surface border border-outline font-label text-label-md inline-flex items-center gap-gutter-xs hover:bg-primary-tint hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span data-design-text-token="label-md">Halal-conscious</span>
+            </button>
+
+            <!-- COMPONENT: chip-filter -->
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="profile-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-card text-on-surface border border-outline font-label text-label-md inline-flex items-center gap-gutter-xs hover:bg-primary-tint hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span data-design-text-token="label-md">Allergies</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary Analyze CTA -->
+        <div class="pt-gutter-xs">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-sm hover:bg-primary-hover active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">document_scanner</span>
+            <span data-design-text-token="label-lg">Analyze label</span>
+          </button>
+        </div>
+
+      </main>
+
+      <!-- Footer Disclaimer -->
+      <footer class="pt-gutter-sm text-center">
+        <p class="font-body text-caption text-on-surface-muted" data-design-text-token="caption">
+          General guidance only, not medical advice.
+        </p>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.profile-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.profile-chip').forEach((c) => {
+          c.setAttribute('aria-pressed', 'false');
+          c.className = 'profile-chip min-h-[44px] px-4 py-2 rounded-full bg-surface-card text-on-surface border border-outline font-label text-label-md inline-flex items-center gap-gutter-xs hover:bg-primary-tint hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface';
+          const existingIcon = c.querySelector('.material-symbols-outlined');
+          if (existingIcon) existingIcon.remove();
+        });
+        chip.setAttribute('aria-pressed', 'true');
+        chip.className = 'profile-chip min-h-[44px] px-4 py-2 rounded-full bg-primary text-on-primary border border-primary font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface';
+        const icon = document.createElement('span');
+        icon.className = 'material-symbols-outlined text-[18px]';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = 'check';
+        chip.prepend(icon);
+      });
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', 'false');
+          b.className = 'lang-btn min-h-[44px] min-w-[44px] px-3 rounded-full bg-transparent text-on-surface-muted font-label text-caption font-semibold hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.className = 'lang-btn min-h-[44px] min-w-[44px] px-3 rounded-full bg-primary text-on-primary font-label text-caption font-semibold transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
+      });
+    });
+  </script>
+
+
+</body></html>

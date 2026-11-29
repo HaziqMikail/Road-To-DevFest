@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Label Lens — Green Verdict</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0c0686a480a4c124===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F6F4A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#17583A',
+        'primary-tint': '#EAF3EE',
+        'on-primary-tint': '#1F6F4A',
+        'accent': '#F4A340',
+        'on-accent': '#1F2933',
+        'surface': '#FAF7F2',
+        'on-surface': '#1F2933',
+        'on-surface-muted': '#5B6770',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1F2933',
+        'outline': '#E4DED3',
+        'verdict-green': '#E6F4EA',
+        'on-verdict-green': '#1B6B2E',
+        'verdict-yellow': '#FFF3D1',
+        'on-verdict-yellow': '#8A5A00',
+        'verdict-red': '#FCE8E6',
+        'on-verdict-red': '#B3261E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'label-md': ['16px', { lineHeight: '22px', fontWeight: '500' }],
+        'caption': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'scan-beam': '2200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'scan-beam': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'scan-beam': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen bg-surface text-on-surface flex flex-col items-center">
+    <div class="w-full max-w-md mx-auto px-page-margin pt-gutter-lg pb-gutter-sm flex flex-col gap-gutter-lg flex-1">
+
+      <!-- Consistent Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to home" class="min-w-[44px] min-h-[44px] rounded-full bg-surface-card text-on-surface border border-outline inline-flex items-center justify-center hover:bg-primary-tint hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <span class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Label Lens</span>
+        </div>
+
+        <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-primary-tint text-on-primary-tint font-label text-caption" data-design-text-token="caption">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+          <span>General</span>
+        </span>
+      </header>
+
+      <main class="flex flex-col gap-gutter-lg flex-1">
+
+        <!-- Product Name -->
+        <div>
+          <p class="font-label text-caption text-on-surface-muted" data-design-text-token="caption">Scanned product</p>
+          <h1 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+            Organic Steel-Cut Oats &amp; Chia
+          </h1>
+        </div>
+
+        <!-- Big Verdict Card in Green -->
+        <section aria-label="Health verdict">
+          <div class="rounded-lg bg-verdict-green text-on-verdict-green p-gutter-lg shadow-[0_4px_16px_rgba(31,41,51,0.06)] flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-headline text-headline-lg text-on-verdict-green" data-design-text-token="headline-lg">Green</span>
+            </div>
+
+            <p class="font-body text-body-lg text-on-verdict-green text-pretty" data-design-text-token="body-lg">
+              Whole-grain oats with 0g added sugar and high natural fiber.
+            </p>
+          </div>
+        </section>
+
+        <!-- Sugar Teaspoons Row -->
+        <section aria-label="Sugar teaspoons per serving">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-card text-on-surface-card rounded-lg p-gutter-lg border border-outline/70 shadow-[0_4px_16px_rgba(31,41,51,0.06)] flex flex-col gap-gutter-sm">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Sugar per serving</h2>
+              <span class="font-label text-caption text-on-surface-muted tabular-nums" data-design-text-token="caption">40g serving</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm py-1" aria-label="0 teaspoons of sugar">
+              <svg class="w-7 h-7 text-outline shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M12 2c2.2 0 4 2.1 4 4.8 0 2.1-1.1 3.9-2.7 4.5v9.2c0 .8-.6 1.5-1.3 1.5s-1.3-.7-1.3-1.5v-9.2C9.1 10.7 8 8.9 8 6.8 8 4.1 9.8 2 12 2z"></path>
+              </svg>
+              <span class="font-label text-label-lg text-on-verdict-green tabular-nums" data-design-text-token="label-lg">
+                0 teaspoons (0g sugar)
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Allergen Box -->
+        <section aria-label="Allergen information">
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-surface-card text-on-surface-card rounded-lg p-gutter-md border border-outline flex flex-col gap-gutter-xs">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">verified</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Allergens</h2>
+            </header>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              No major allergens declared. Packed in a gluten-free facility.
+            </p>
+          </article>
+        </section>
+
+        <!-- Nutrition Values (Simple List, No Tables) -->
+        <section aria-label="Nutrition values">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-card text-on-surface-card rounded-lg p-gutter-lg border border-outline/70 shadow-[0_4px_16px_rgba(31,41,51,0.06)] flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Nutrition per serving</h2>
+
+            <ul class="flex flex-col divide-y divide-outline">
+              <li class="py-3 first:pt-0 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Calories</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">150 kcal</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Total fat</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">3.0 g</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Saturated fat</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">0.5 g</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sodium</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">15 mg</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sugars</span>
+                <span class="font-label text-label-lg text-on-verdict-green tabular-nums" data-design-text-token="label-lg">0 g</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Fiber</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">5.0 g</span>
+              </li>
+              <li class="py-3 last:pb-0 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Protein</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">5.5 g</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Ingredient List (Fewer Flags, All OK) -->
+        <section aria-label="Ingredient breakdown">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-card text-on-surface-card rounded-lg p-gutter-lg border border-outline/70 shadow-[0_4px_16px_rgba(31,41,51,0.06)] flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Ingredients</h2>
+
+            <ul class="flex flex-col divide-y divide-outline">
+              <li class="py-3 first:pt-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Steel-cut oats</span>
+                  <!-- COMPONENT: badge-success -->
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-verdict-green text-on-verdict-green font-label text-caption">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="caption">OK</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  Minimally processed whole grain rich in soluble fiber.
+                </p>
+              </li>
+
+              <li class="py-3 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Organic chia seeds</span>
+                  <!-- COMPONENT: badge-success -->
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-verdict-green text-on-verdict-green font-label text-caption">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="caption">OK</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  Adds plant-based omega-3 fats and steady energy.
+                </p>
+              </li>
+
+              <li class="py-3 last:pb-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sea salt (trace)</span>
+                  <!-- COMPONENT: badge-success -->
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-verdict-green text-on-verdict-green font-label text-caption">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="caption">OK</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  Very low sodium; well within daily guidelines.
+                </p>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Read-aloud Button -->
+        <div>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="read-aloud-btn" aria-pressed="false" class="w-full min-h-[48px] px-gutter-lg py-3 rounded-md bg-surface-card text-primary border border-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-primary-tint active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-lg">Read aloud</span>
+          </button>
+        </div>
+
+        <!-- Disclaimer -->
+        <p class="font-body text-caption text-on-surface-muted text-center" data-design-text-token="caption">
+          General guidance only, not medical advice.
+        </p>
+
+      </main>
+
+      <!-- Sticky Scan Another Label Button -->
+      <div class="sticky bottom-0 z-20 bg-surface pt-gutter-sm pb-gutter-md border-t border-outline/60">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-gutter-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-sm hover:bg-primary-hover active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-lg">Scan another label</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const readBtn = document.getElementById('read-aloud-btn');
+    if (readBtn) {
+      readBtn.addEventListener('click', () => {
+        const pressed = readBtn.getAttribute('aria-pressed') === 'true';
+        readBtn.setAttribute('aria-pressed', String(!pressed));
+        const label = readBtn.querySelector('span[data-design-text-token]');
+        if (label) label.textContent = pressed ? 'Read aloud' : 'Reading summary...';
+      });
+    }
+  </script>
+
+
+</body></html>
