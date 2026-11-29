@@ -1,18 +1,5 @@
 import React from "react";
-
-export function formatServingSize(size, language) {
-  if (!size) return "";
-  if (language !== "ms") return size;
-  return size
-    .replace(/\bcups?\b/gi, "cawan")
-    .replace(/\bservings?\b/gi, "hidangan")
-    .replace(/\bpieces?\b|\bpcs\b/gi, "keping")
-    .replace(/\btablespoons?\b|\btbsp\b/gi, "sudu besar")
-    .replace(/\bteaspoons?\b|\btsp\b/gi, "sudu teh")
-    .replace(/\bbottles?\b/gi, "botol")
-    .replace(/\bbars?\b/gi, "bar")
-    .replace(/\bpacks?\b|\bpackages?\b/gi, "pek");
-}
+import { formatServingSize } from "../i18n.js";
 
 export function SugarSpoons({ sugarsG, servingSize, language }) {
   if (sugarsG === null || sugarsG === undefined) {

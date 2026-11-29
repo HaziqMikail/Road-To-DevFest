@@ -15,7 +15,12 @@ export const responseSchema = {
     productName: {
       type: Type.STRING,
       nullable: true,
-      description: "Product name or brand if visible on the packaging."
+      description: "Product name or brand if visible on the packaging in English."
+    },
+    productNameMs: {
+      type: Type.STRING,
+      nullable: true,
+      description: "Product name translated into Bahasa Melayu (or keep brand name)."
     },
     nutrition: {
       type: Type.OBJECT,
@@ -76,13 +81,17 @@ export const responseSchema = {
     },
     ingredients: {
       type: Type.ARRAY,
-      description: "List of extracted ingredients with assessment level and plain reason.",
+      description: "List of extracted ingredients with assessment level and plain reason in both English and Bahasa Melayu.",
       items: {
         type: Type.OBJECT,
         properties: {
           name: {
             type: Type.STRING,
-            description: "Ingredient name"
+            description: "Ingredient name in English"
+          },
+          nameMs: {
+            type: Type.STRING,
+            description: "Ingredient name in Bahasa Melayu (e.g. Gula, Tepung Gandum, Garam)"
           },
           level: {
             type: Type.STRING,
@@ -91,7 +100,11 @@ export const responseSchema = {
           },
           reason: {
             type: Type.STRING,
-            description: "Plain, non-alarmist explanation of why this ingredient received this level"
+            description: "Plain, non-alarmist explanation of why this ingredient received this level in English"
+          },
+          reasonMs: {
+            type: Type.STRING,
+            description: "Plain, non-alarmist explanation translated into fluent Bahasa Melayu (Malay)"
           }
         },
         required: ["name", "level", "reason"]
@@ -99,17 +112,27 @@ export const responseSchema = {
     },
     allergens: {
       type: Type.OBJECT,
-      description: "Allergens identified from the label",
+      description: "Allergens identified from the label in English and Bahasa Melayu",
       properties: {
         contains: {
           type: Type.ARRAY,
           items: { type: Type.STRING },
-          description: "List of allergens explicitly declared as contained (e.g. wheat, soy, milk, egg)"
+          description: "List of allergens explicitly declared as contained in English (e.g. wheat, soy, milk, egg)"
+        },
+        containsMs: {
+          type: Type.ARRAY,
+          items: { type: Type.STRING },
+          description: "List of allergens explicitly declared as contained in Bahasa Melayu (e.g. gandum, soya, susu, telur)"
         },
         mayContain: {
           type: Type.ARRAY,
           items: { type: Type.STRING },
-          description: "List of allergens declared as precautionary (e.g. may contain traces of peanuts)"
+          description: "List of allergens declared as precautionary in English"
+        },
+        mayContainMs: {
+          type: Type.ARRAY,
+          items: { type: Type.STRING },
+          description: "List of allergens declared as precautionary in Bahasa Melayu"
         }
       },
       required: ["contains", "mayContain"]
@@ -129,7 +152,11 @@ export const responseSchema = {
         },
         note: {
           type: Type.STRING,
-          description: "Helpful note e.g. 'Check for the JAKIM halal logo. This is not a halal ruling.'"
+          description: "Helpful note in English e.g. 'Check for the JAKIM halal logo. This is not a halal ruling.'"
+        },
+        noteMs: {
+          type: Type.STRING,
+          description: "Helpful note translated into fluent Bahasa Melayu (Malay)"
         }
       },
       required: ["needsAttention", "items", "note"]
@@ -145,11 +172,19 @@ export const responseSchema = {
         },
         summary: {
           type: Type.STRING,
-          description: "One-line clear summary explanation for the chosen profile"
+          description: "One-line clear summary explanation for the chosen profile in English"
+        },
+        summaryMs: {
+          type: Type.STRING,
+          description: "One-line clear summary explanation translated into fluent Bahasa Melayu (Malay)"
         },
         swap: {
           type: Type.STRING,
-          description: "A healthier alternative product or food swap suggestion"
+          description: "A healthier alternative product or food swap suggestion in English"
+        },
+        swapMs: {
+          type: Type.STRING,
+          description: "Healthier alternative suggestion translated into fluent Bahasa Melayu (Malay)"
         }
       },
       required: ["color", "summary", "swap"]

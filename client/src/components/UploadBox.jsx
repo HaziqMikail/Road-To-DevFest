@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 
-export function UploadBox({ _imageFile, previewUrl, onImageSelected, onImageRemoved, language }) {
+export function UploadBox({ previewUrl, onImageSelected, onImageRemoved, language }) {
   const cameraInputRef = useRef(null);
   const fileInputRef = useRef(null);
   const [isDragOver, setIsDragOver] = useState(false);

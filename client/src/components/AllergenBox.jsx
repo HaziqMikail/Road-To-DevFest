@@ -1,43 +1,16 @@
 import React from "react";
-
-const ALLERGEN_MS_MAP = {
-  wheat: "gandum",
-  egg: "telur",
-  eggs: "telur",
-  milk: "susu",
-  dairy: "tenusu",
-  soy: "soya",
-  soybean: "kacang soya",
-  soybeans: "kacang soya",
-  peanut: "kacang tanah",
-  peanuts: "kacang tanah",
-  "tree nut": "kacang pokok",
-  "tree nuts": "kacang pokok",
-  almond: "badam",
-  almonds: "badam",
-  fish: "ikan",
-  shellfish: "makanan laut bercangkerang",
-  crustacean: "krustasea",
-  crustaceans: "krustasea",
-  sesame: "bijan",
-  gluten: "gluten",
-  mustard: "biji sawi",
-  celery: "saderi",
-  sulfites: "sulfit",
-  sulphites: "sulfit"
-};
-
-function formatAllergen(name, language) {
-  if (language !== "ms" || !name) return name;
-  const lower = name.trim().toLowerCase();
-  return ALLERGEN_MS_MAP[lower] || name;
-}
+import { formatAllergen } from "../i18n.js";
 
 export function AllergenBox({ allergens, language }) {
   if (!allergens) return null;
 
-  const rawContains = allergens.contains || [];
-  const rawMayContain = allergens.mayContain || [];
+  const rawContains = language === "ms" && allergens.containsMs?.length
+    ? allergens.containsMs
+    : allergens.contains || [];
+
+  const rawMayContain = language === "ms" && allergens.mayContainMs?.length
+    ? allergens.mayContainMs
+    : allergens.mayContain || [];
 
   if (rawContains.length === 0 && rawMayContain.length === 0) {
     return null;

@@ -85,8 +85,9 @@ app.post("/api/analyze", handleUpload, async (req, res) => {
     console.log(`[API /analyze] Received image: ${req.file.size} bytes (${req.file.mimetype}), profile: ${profile}, lang: ${language}`);
 
     // Set 35s timeout promise to prevent hanging requests
+    let timer;
     const timeoutPromise = new Promise((_, reject) => {
-      setTimeout(() => reject(new Error("REQUEST_TIMEOUT: Analysis took too long. Please try again with a clearer photo.")), 35000);
+      timer = setTimeout(() => reject(new Error("REQUEST_TIMEOUT: Analysis took too long. Please try again with a clearer photo.")), 35000);
     });
 
     const analysisPromise = analyzeLabelImage({
@@ -97,7 +98,11 @@ app.post("/api/analyze", handleUpload, async (req, res) => {
       language
     });
 
+    // Prevent unhandled rejection if timeout triggers before analysis finishes
+    analysisPromise.catch(() => {});
+
     const result = await Promise.race([analysisPromise, timeoutPromise]);
+    clearTimeout(timer);
 
     return res.json(result);
   } catch (error) {

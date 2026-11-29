@@ -18,8 +18,9 @@ function getMockDemoData(profile = "general", language = "en") {
       readable: true,
       confidence: "high",
       productName: isMs ? "Kluster Oat Rangup Madu" : "Honey Crunch Oat Clusters",
+      productNameMs: "Kluster Oat Rangup Madu",
       nutrition: {
-        servingSize: "45g",
+        servingSize: isMs ? "45g (1 hidangan)" : "45g",
         servingsPerContainer: 10,
         calories: 195,
         totalFatG: 6.5,
@@ -33,51 +34,66 @@ function getMockDemoData(profile = "general", language = "en") {
       ingredients: [
         {
           name: isMs ? "Gula Tambahan" : "Sugar",
+          nameMs: "Gula Tambahan",
           level: "avoid",
           reason: isMs
             ? "Disenaraikan paling awal mengikut berat; menyebabkan lonjakan gula dalam darah dengan pantas."
-            : "Listed first by weight; causes a quick blood sugar spike."
+            : "Listed first by weight; causes a quick blood sugar spike.",
+          reasonMs: "Disenaraikan paling awal mengikut berat; menyebabkan lonjakan gula dalam darah dengan pantas."
         },
         {
           name: isMs ? "Tepung Gandum Diperkaya" : "Enriched wheat flour",
+          nameMs: "Tepung Gandum Diperkaya",
           level: "caution",
-          reason: isMs ? "Bijirin halus dengan serat yang lebih rendah." : "Refined grain with less fiber than whole wheat."
+          reason: isMs ? "Bijirin halus dengan serat yang lebih rendah berbanding gandum penuh." : "Refined grain with less fiber than whole wheat.",
+          reasonMs: "Bijirin halus dengan serat yang lebih rendah berbanding gandum penuh."
         },
         {
           name: isMs ? "Minyak Kelapa Sawit" : "Palm oil",
+          nameMs: "Minyak Kelapa Sawit",
           level: "caution",
-          reason: isMs ? "Tinggi lemak tepu; lebih baik dihadkan." : "Higher in saturated fat; best kept moderate."
+          reason: isMs ? "Tinggi lemak tepu; lebih baik dihadkan." : "Higher in saturated fat; best kept moderate.",
+          reasonMs: "Tinggi lemak tepu; lebih baik dihadkan."
         },
         {
           name: isMs ? "Gelatin" : "Gelatin",
+          nameMs: "Gelatin",
           level: "caution",
-          reason: isMs ? "Pemekat berasaskan haiwan; sumber tidak dinyatakan pada label." : "Animal-derived thickener; source is not listed on the pack."
+          reason: isMs ? "Pemekat berasaskan haiwan; sumber tidak dinyatakan pada label." : "Animal-derived thickener; source is not listed on the pack.",
+          reasonMs: "Pemekat berasaskan haiwan; sumber tidak dinyatakan pada label."
         },
         {
           name: isMs ? "Oat Gulung" : "Rolled oats",
+          nameMs: "Oat Gulung",
           level: "ok",
-          reason: isMs ? "Bijirin penuh kaya dengan serat larut beta-glukan." : "Whole grain rich in soluble fiber."
+          reason: isMs ? "Bijirin penuh kaya dengan serat larut beta-glukan." : "Whole grain rich in soluble fiber.",
+          reasonMs: "Bijirin penuh kaya dengan serat larut beta-glukan."
         }
       ],
       allergens: {
         contains: isMs ? ["gandum", "telur", "soya"] : ["wheat", "egg", "soy"],
-        mayContain: isMs ? ["kacang pokok", "kacang tanah"] : ["tree nuts", "peanuts"]
+        containsMs: ["gandum", "telur", "soya"],
+        mayContain: isMs ? ["kacang pokok", "kacang tanah"] : ["tree nuts", "peanuts"],
+        mayContainMs: ["kacang pokok", "kacang tanah"]
       },
       halalCheck: {
         needsAttention: true,
         items: ["gelatin"],
         note: isMs
           ? "Mengandungi gelatin. Sila periksa logo halal JAKIM rasmi. Ini bukan fatwa halal."
-          : "Contains gelatin. Check the JAKIM halal logo. This is not a halal ruling."
+          : "Contains gelatin. Check the official JAKIM halal logo. This is not a halal ruling.",
+        noteMs: "Mengandungi gelatin. Sila periksa logo halal JAKIM rasmi. Ini bukan fatwa halal."
       },
       verdict: {
         color: "red",
         summary: isMs
           ? "Gula tambahan adalah ramuan utama. 22g setiap hidangan (5.5 sudu teh)."
           : "Added sugar is the first ingredient. 22g per serving (5.5 teaspoons).",
+        summaryMs: "Gula tambahan adalah ramuan utama. 22g setiap hidangan (5.5 sudu teh).",
         swap: isMs
           ? "Cuba oat gulung kosong dengan serbuk kayu manis dan buah beri segar (0g gula tambahan)."
-          : "Try plain rolled oats topped with cinnamon and fresh berries (0g added sugar)."
+          : "Try plain rolled oats topped with cinnamon and fresh berries (0g added sugar).",
+        swapMs: "Cuba oat gulung kosong dengan serbuk kayu manis dan buah beri segar (0g gula tambahan)."
       },
       disclaimer: isMs
         ? "Panduan am sahaja, bukan nasihat perubatan."
@@ -91,8 +107,9 @@ function getMockDemoData(profile = "general", language = "en") {
       readable: true,
       confidence: "high",
       productName: isMs ? "Biskut Gandum Masin" : "Wheat Savory Crackers",
+      productNameMs: "Biskut Gandum Masin",
       nutrition: {
-        servingSize: "30g",
+        servingSize: isMs ? "30g" : "30g",
         servingsPerContainer: 8,
         calories: 130,
         totalFatG: 4.0,
@@ -106,32 +123,41 @@ function getMockDemoData(profile = "general", language = "en") {
       ingredients: [
         {
           name: isMs ? "Garam Laut" : "Sea Salt",
+          nameMs: "Garam Laut",
           level: "avoid",
-          reason: isMs ? "Kandungan natrium tinggi (380mg) bagi saiz hidangan kecil." : "High sodium content (380mg) for a small serving size."
+          reason: isMs ? "Kandungan natrium tinggi (380mg) bagi saiz hidangan kecil." : "High sodium content (380mg) for a small serving size.",
+          reasonMs: "Kandungan natrium tinggi (380mg) bagi saiz hidangan kecil."
         },
         {
           name: isMs ? "Tepung Gandum Penuh" : "Whole Wheat Flour",
+          nameMs: "Tepung Gandum Penuh",
           level: "ok",
-          reason: isMs ? "Sumber karbohidrat kompleks yang baik." : "Good source of complex carbohydrates."
+          reason: isMs ? "Sumber karbohidrat kompleks yang baik." : "Good source of complex carbohydrates.",
+          reasonMs: "Sumber karbohidrat kompleks yang baik."
         }
       ],
       allergens: {
         contains: isMs ? ["gandum"] : ["wheat"],
-        mayContain: isMs ? ["bijan"] : ["sesame"]
+        containsMs: ["gandum"],
+        mayContain: isMs ? ["bijan"] : ["sesame"],
+        mayContainMs: ["bijan"]
       },
       halalCheck: {
         needsAttention: false,
         items: [],
-        note: isMs ? "Tiada ramuan mencurigakan dikesan." : "No suspicious animal-derived additives detected."
+        note: isMs ? "Tiada ramuan mencurigakan dikesan." : "No suspicious animal-derived additives detected.",
+        noteMs: "Tiada ramuan mencurigakan dikesan."
       },
       verdict: {
         color: "yellow",
         summary: isMs
           ? "380mg natrium per hidangan menghampiri had harian profil rendah garam."
           : "380mg sodium per serving approaches the daily threshold for low sodium.",
+        summaryMs: "380mg natrium per hidangan menghampiri had harian profil rendah garam.",
         swap: isMs
           ? "Pilih biskut gandum tanpa garam atau kek beras perang kosong."
-          : "Choose unsalted whole grain crackers or plain brown rice cakes."
+          : "Choose unsalted whole grain crackers or plain brown rice cakes.",
+        swapMs: "Pilih biskut gandum tanpa garam atau kek beras perang kosong."
       },
       disclaimer: isMs ? "Panduan am sahaja, bukan nasihat perubatan." : "General guidance only, not medical advice."
     };
@@ -142,8 +168,9 @@ function getMockDemoData(profile = "general", language = "en") {
     readable: true,
     confidence: "high",
     productName: isMs ? "Granola Campuran Kacang & Biji" : "Nutty Superfood Granola",
+    productNameMs: "Granola Campuran Kacang & Biji",
     nutrition: {
-      servingSize: "50g",
+      servingSize: isMs ? "50g" : "50g",
       servingsPerContainer: 8,
       calories: 210,
       totalFatG: 8.0,
@@ -157,37 +184,48 @@ function getMockDemoData(profile = "general", language = "en") {
     ingredients: [
       {
         name: isMs ? "Oat Penuh Organik" : "Organic Rolled Oats",
+        nameMs: "Oat Penuh Organik",
         level: "ok",
-        reason: isMs ? "Bijirin penuh kaya dengan serat dan mineral penting." : "Whole grain packed with dietary fiber and essential minerals."
+        reason: isMs ? "Bijirin penuh kaya dengan serat dan mineral penting." : "Whole grain packed with dietary fiber and essential minerals.",
+        reasonMs: "Bijirin penuh kaya dengan serat dan mineral penting."
       },
       {
         name: isMs ? "Biji Chia & Badam" : "Chia Seeds & Almonds",
+        nameMs: "Biji Chia & Badam",
         level: "ok",
-        reason: isMs ? "Lemak sihat tak tepu dan protein tumbuhan berkualiti." : "Healthy unsaturated fats and plant-based protein."
+        reason: isMs ? "Lemak sihat tak tepu dan protein tumbuhan berkualiti." : "Healthy unsaturated fats and plant-based protein.",
+        reasonMs: "Lemak sihat tak tepu dan protein tumbuhan berkualiti."
       },
       {
         name: isMs ? "Serbuk Kayu Manis" : "Ceylon Cinnamon",
+        nameMs: "Serbuk Kayu Manis",
         level: "ok",
-        reason: isMs ? "Rasa manis semula jadi tanpa sebarang gula tambahan." : "Natural flavor without added sugar."
+        reason: isMs ? "Rasa manis semula jadi tanpa sebarang gula tambahan." : "Natural flavor without added sugar.",
+        reasonMs: "Rasa manis semula jadi tanpa sebarang gula tambahan."
       }
     ],
     allergens: {
       contains: isMs ? ["badam"] : ["almonds"],
-      mayContain: isMs ? ["kacang tanah"] : ["peanuts"]
+      containsMs: ["badam"],
+      mayContain: isMs ? ["kacang tanah"] : ["peanuts"],
+      mayContainMs: ["kacang tanah"]
     },
     halalCheck: {
       needsAttention: false,
       items: [],
-      note: isMs ? "100% ramuan berasaskan tumbuhan." : "100% plant-based ingredients."
+      note: isMs ? "100% ramuan berasaskan tumbuhan." : "100% plant-based ingredients.",
+      noteMs: "100% ramuan berasaskan tumbuhan."
     },
     verdict: {
       color: "green",
       summary: isMs
         ? "Pilihan seimbang! Tinggi serat (6g), rendah gula (4g), tiada perasa tiruan."
         : "Balanced choice! High fiber (6g), low sugar (4g), no artificial additives.",
+      summaryMs: "Pilihan seimbang! Tinggi serat (6g), rendah gula (4g), tiada perasa tiruan.",
       swap: isMs
         ? "Produk ini sudah merupakan pilihan yang sihat!"
-        : "This product is already a great nutritional choice!"
+        : "This product is already a great nutritional choice!",
+      swapMs: "Produk ini sudah merupakan pilihan yang sihat!"
     },
     disclaimer: isMs ? "Panduan am sahaja, bukan nasihat perubatan." : "General guidance only, not medical advice."
   };
@@ -196,56 +234,59 @@ function getMockDemoData(profile = "general", language = "en") {
 function ensureMalayResponse(data) {
   if (!data) return data;
 
-  const msPhrases = {
-    "no swap needed; this nutritional profile is well-balanced.":
-      "Tiada pertukaran diperlukan; profil pemakanan ini sudah seimbang.",
-    "no swap needed":
-      "Tiada pertukaran diperlukan; produk ini merupakan pilihan yang baik.",
-    "this product is already a great nutritional choice!":
-      "Produk ini sudah merupakan pilihan yang sihat!",
-    "no ingredients list is visible on the label to check for animal-derived products or alcohol.":
-      "Tiada senarai ramuan kelihatan pada label untuk menyemak bahan berasaskan haiwan atau alkohol.",
-    "no ingredients list is visible on the label to check for animal-derived products or alcohol":
-      "Tiada senarai ramuan kelihatan pada label untuk menyemak bahan berasaskan haiwan atau alkohol.",
-    "no food label or readable text was found in the provided image.":
-      "Tiada label makanan atau teks jelas dikesan pada foto ini.",
-    "no readable food label detected in the image.":
-      "Tiada label makanan yang boleh dibaca dikesan dalam foto ini."
-  };
-
   const translatePhrase = (str) => {
     if (!str) return str;
-    const lower = str.trim().toLowerCase();
-    if (msPhrases[lower]) return msPhrases[lower];
+    let s = str;
 
-    return str
-      .replace(/no swap needed[;,]?\s*this nutritional profile is well-balanced\.?/gi,
-        "Tiada pertukaran diperlukan; profil pemakanan ini sudah seimbang.")
-      .replace(/no swap needed\.?/gi, "Tiada pertukaran diperlukan.")
-      .replace(/Good balance of dietary fiber \((\d+g)\) and protein \((\d+g)\) with low saturated fat and moderate sodium\.?/gi,
-        "Keseimbangan baik antara serat diet ($1) dan protein ($2) dengan lemak tepu rendah dan natrium sederhana.")
-      .replace(/Good balance of/gi, "Keseimbangan baik antara")
-      .replace(/dietary fiber/gi, "serat pemakanan")
-      .replace(/saturated fat/gi, "lemak tepu")
-      .replace(/moderate sodium/gi, "natrium sederhana")
-      .replace(/high sodium/gi, "natrium tinggi")
-      .replace(/low sodium/gi, "rendah natrium")
-      .replace(/high sugar/gi, "gula tinggi")
-      .replace(/low sugar/gi, "gula rendah")
-      .replace(/with low/gi, "dengan rendah")
-      .replace(/with moderate/gi, "dengan sederhana")
-      .replace(/per serving/gi, "setiap hidangan")
-      .replace(/No ingredients list is visible on the label to check for animal-derived products or alcohol\.?/gi,
-        "Tiada senarai ramuan kelihatan pada label untuk menyemak bahan berasaskan haiwan atau alkohol.");
+    // Full sentence matches
+    s = s.replace(
+      /Balanced nutritional profile (?:featuring|with) good (?:dietary )?fiber \(([^)]+)\),? protein \(([^)]+)\),? low (?:saturated fat|lemak tepu) \(([^)]+)\),? and (?:moderate sodium|natrium sederhana) \(([^)]+)\)\.?/i,
+      "Profil pemakanan seimbang dengan serat baik ($1), protein ($2), lemak tepu rendah ($3), dan natrium sederhana ($4)."
+    );
+
+    s = s.replace(
+      /Good balance of (?:dietary )?fiber \(([^)]+)\) and protein \(([^)]+)\) with low (?:saturated fat|lemak tepu) \(([^)]+)\),? and (?:moderate sodium|natrium sederhana) \(([^)]+)\)\.?/i,
+      "Keseimbangan baik antara serat diet ($1) dan protein ($2) dengan lemak tepu rendah ($3) dan natrium sederhana ($4)."
+    );
+
+    s = s.replace(
+      /no swap needed[;,]?\s*this nutritional profile is well-balanced\.?/gi,
+      "Tiada pertukaran diperlukan; profil pemakanan ini sudah seimbang."
+    );
+
+    s = s.replace(/no swap needed\.?/gi, "Tiada pertukaran diperlukan; produk ini merupakan pilihan yang baik.");
+    s = s.replace(/this product is already a great nutritional choice!/gi, "Produk ini sudah merupakan pilihan yang sihat!");
+
+    if (/no ingredients list (?:is )?(?:available|visible)/i.test(s)) {
+      return "Tiada senarai ramuan kelihatan pada label untuk memeriksa aditif berasaskan haiwan. Sila rujuk pengesahan halal rasmi JAKIM jika perlu.";
+    }
+
+    return s;
   };
 
   if (data.verdict) {
-    if (data.verdict.summary) data.verdict.summary = translatePhrase(data.verdict.summary);
-    if (data.verdict.swap) data.verdict.swap = translatePhrase(data.verdict.swap);
+    if (data.verdict.summaryMs) {
+      data.verdict.summary = data.verdict.summaryMs;
+    } else if (data.verdict.summary) {
+      data.verdict.summaryMs = translatePhrase(data.verdict.summary);
+      data.verdict.summary = data.verdict.summaryMs;
+    }
+
+    if (data.verdict.swapMs) {
+      data.verdict.swap = data.verdict.swapMs;
+    } else if (data.verdict.swap) {
+      data.verdict.swapMs = translatePhrase(data.verdict.swap);
+      data.verdict.swap = data.verdict.swapMs;
+    }
   }
 
-  if (data.halalCheck && data.halalCheck.note) {
-    data.halalCheck.note = translatePhrase(data.halalCheck.note);
+  if (data.halalCheck) {
+    if (data.halalCheck.noteMs) {
+      data.halalCheck.note = data.halalCheck.noteMs;
+    } else if (data.halalCheck.note) {
+      data.halalCheck.noteMs = translatePhrase(data.halalCheck.note);
+      data.halalCheck.note = data.halalCheck.noteMs;
+    }
   }
 
   if (data.nutrition && data.nutrition.servingSize) {
@@ -283,17 +324,16 @@ It is strictly better to return null (or "not sure") than to guess, approximate,
 
 Target User Profile: ${profile || "general"}
 User Specific Allergies: ${allergies || "none stated"}
-Target Output Language: ${language === "ms" ? "Bahasa Melayu" : "English"}
+Primary Requested Language: ${language === "ms" ? "Bahasa Melayu" : "English"}
 
-${
-  language === "ms"
-    ? `SYARAT BAHASA KETAT (BAHASA MELAYU):
-Pengguna telah memilih Bahasa Melayu. KESELURUHAN teks yang anda jana (termasuk productName, verdict.summary, verdict.swap, ingredients[].name, ingredients[].reason, allergens.contains, allergens.mayContain, halalCheck.note, dan disclaimer) MESTI dihasilkan dalam Bahasa Melayu yang fasih dan mesra pengguna.
-JANGAN campurkan Bahasa Inggeris dalam penjelasan atau rumusan.
-Sekiranya foto bukan label makanan atau kabur, berikan rumusan dan cadangan dalam Bahasa Melayu (cth: "Tiada label makanan yang boleh dibaca dikesan pada foto ini.")`
-    : `LANGUAGE REQUIREMENT:
-All explanation, summary, reasons, swap, notes, and disclaimer must be in clear English.`
-}
+BILINGUAL OUTPUT REQUIREMENTS:
+To support instant switching between English and Bahasa Melayu:
+1. verdict: Provide 'summary' and 'swap' in clear English. Also provide 'summaryMs' and 'swapMs' in 100% natural, fluent Bahasa Melayu.
+2. halalCheck: Provide 'note' in English and 'noteMs' in fluent Bahasa Melayu.
+3. ingredients: For every item, provide 'name' and 'reason' in English, and 'nameMs' and 'reasonMs' in fluent Bahasa Melayu.
+4. allergens: Provide 'contains' and 'mayContain' in English, and 'containsMs' and 'mayContainMs' in Bahasa Melayu.
+5. productName: In English (or brand name). productNameMs: in Bahasa Melayu (or brand name).
+6. CRITICAL: NEVER MIX English and Malay in the same field (no rojak). English fields must be 100% English. Malay fields (*Ms) must be 100% fluent, natural Bahasa Melayu.
 
 Profile Specific Guidelines:
 - general: Balanced assessment. Flag high sugar (>15g/serving), high sodium (>400mg), excessive saturated fat (>4g), or chemical additives.
@@ -308,7 +348,6 @@ Model Rules:
 2. If image is not a food label or text is completely unreadable, return readable=false with confidence="low".
 3. Assign level "ok", "caution", or "avoid" to ingredients.
 4. Color must be "green", "yellow", or "red" with a concise one-line summary and a real healthier swap suggestion.
-5. All text output must strictly match ${language === "ms" ? "Bahasa Melayu" : "English"}.
 `;
 
   const base64Data = imageBuffer.toString("base64");
@@ -341,9 +380,7 @@ Model Rules:
         ],
         config: {
           systemInstruction:
-            language === "ms"
-              ? "Anda adalah pembaca label makanan yang teliti dan boleh dipercayai. Ekstrak hanya apa yang kelihatan jelas; kembalikan null untuk nilai yang tidak boleh dibaca; jangan sesekali mereka nombor. Semua teks penjelasan, nama produk, sebab, rumusan, dan nota MESTI dalam Bahasa Melayu. Ini adalah panduan am, bukan nasihat perubatan."
-              : "You are a careful, trustworthy food label reader. Extract only what is clearly visible; return null for unreadable values; never invent numbers. It is always better to indicate uncertainty than give a wrong answer. All text must be in English. This is general guidance, not medical advice.",
+            "You are a careful, trustworthy food label reader. Extract only what is clearly visible; return null for unreadable values; never invent numbers. Return bilingual fields (English and Bahasa Melayu) for all textual explanations. Never mix English and Malay words in the same field. This is general guidance, not medical advice.",
           responseMimeType: "application/json",
           responseSchema: responseSchema,
           temperature: 0.1
