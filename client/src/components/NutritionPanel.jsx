@@ -8,9 +8,25 @@ export function NutritionPanel({ nutrition, language }) {
           <h2 className="text-headline-sm" style={{ color: "var(--text)" }}>
             {language === "ms" ? "Nutrisi setiap hidangan" : "Nutrition per serving"}
           </h2>
-          <p style={{ color: "var(--muted)", fontStyle: "italic" }}>
-            {language === "ms" ? "Panel nutrisi tidak dapat dibaca." : "Nutrition panel not readable."}
-          </p>
+          <div
+            style={{
+              padding: "12px",
+              backgroundColor: "var(--yellow-bg)",
+              color: "var(--yellow-text)",
+              borderRadius: "var(--radius-sm)",
+              fontSize: "14px",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px"
+            }}
+          >
+            <span className="material-symbols-outlined text-[18px]">help_outline</span>
+            <span>
+              {language === "ms"
+                ? "Panel nutrisi tidak dapat dibaca dengan jelas. Nilai tidak direka untuk keselamatan anda."
+                : "Nutrition panel is unclear on the photo. Values are left blank for your safety."}
+            </span>
+          </div>
         </article>
       </section>
     );
@@ -75,9 +91,13 @@ export function NutritionPanel({ nutrition, language }) {
           <h2 className="text-headline-sm" style={{ color: "var(--text)" }}>
             {language === "ms" ? "Nutrisi setiap hidangan" : "Nutrition per serving"}
           </h2>
-          {nutrition.servingSize && (
+          {nutrition.servingSize ? (
             <span className="text-caption tabular-nums" style={{ color: "var(--muted)" }}>
               {nutrition.servingSize}
+            </span>
+          ) : (
+            <span className="text-caption" style={{ color: "var(--muted)", fontStyle: "italic" }}>
+              {language === "ms" ? "Saiz hidangan: tidak pasti" : "Serving size: not sure"}
             </span>
           )}
         </div>
@@ -86,31 +106,52 @@ export function NutritionPanel({ nutrition, language }) {
           {items.map((item, idx) => {
             const label = language === "ms" ? item.labelMs : item.labelEn;
             const isNull = item.val === null || item.val === undefined;
+
             return (
               <li key={idx} className="nutrition-item">
                 <span className="text-label-lg" style={{ color: "var(--text)" }}>
                   {label}
                 </span>
-                <span
-                  className="tabular-nums"
-                  style={{
-                    color: item.highlightRed ? "var(--red-text)" : "var(--text)",
-                    fontWeight: item.highlightRed ? 700 : 500,
-                    fontSize: "15px"
-                  }}
-                >
-                  {isNull ? (
-                    <span style={{ color: "var(--muted)", fontStyle: "italic", fontSize: "14px" }}>
-                      {language === "ms" ? "tidak jelas" : "not readable"}
-                    </span>
-                  ) : (
-                    `${item.val} ${item.unit}`
-                  )}
-                </span>
+
+                {isNull ? (
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "4px",
+                      color: "var(--muted)",
+                      backgroundColor: "var(--outline)",
+                      padding: "2px 8px",
+                      borderRadius: "var(--radius-pill)",
+                      fontSize: "12px",
+                      fontWeight: 500
+                    }}
+                  >
+                    <span className="material-symbols-outlined text-[14px]">help_outline</span>
+                    <span>{language === "ms" ? "Tidak pasti" : "Not sure"}</span>
+                  </span>
+                ) : (
+                  <span
+                    className="tabular-nums"
+                    style={{
+                      color: item.highlightRed ? "var(--red-text)" : "var(--text)",
+                      fontWeight: item.highlightRed ? 700 : 600,
+                      fontSize: "15px"
+                    }}
+                  >
+                    {item.val} {item.unit}
+                  </span>
+                )}
               </li>
             );
           })}
         </ul>
+
+        <div style={{ fontSize: "12px", color: "var(--muted)", fontStyle: "italic", marginTop: "4px" }}>
+          {language === "ms"
+            ? "* 'Tidak pasti' dipaparkan apabila teks pada bungkusan kabur atau terpotong bagi mengelakkan maklumat salah."
+            : "* 'Not sure' is displayed whenever text is unclear or obscured to prevent inaccurate health data."}
+        </div>
       </article>
     </section>
   );

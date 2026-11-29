@@ -1,10 +1,23 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 
 export function UploadBox({ imageFile, previewUrl, onImageSelected, onImageRemoved, language }) {
   const cameraInputRef = useRef(null);
   const fileInputRef = useRef(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      const userAgent = navigator.userAgent || "";
+      const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
+      const isTouch = navigator.maxTouchPoints > 0 && window.innerWidth < 800;
+      setIsMobile(isMobileUA || isTouch);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const handleFile = (file) => {
     setErrorMessage("");
@@ -75,22 +88,25 @@ export function UploadBox({ imageFile, previewUrl, onImageSelected, onImageRemov
               <span className="material-symbols-outlined text-[20px]">close</span>
             </button>
           </div>
-          <div style={{ display: "flex", gap: "10px", marginTop: "8px" }}>
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => cameraInputRef.current?.click()}
-            >
-              <span className="material-symbols-outlined text-[20px]">photo_camera</span>
-              <span>{language === "ms" ? "Ambil semula" : "Retake"}</span>
-            </button>
+
+          <div style={{ display: "flex", gap: "10px", marginTop: "10px" }}>
+            {isMobile && (
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => cameraInputRef.current?.click()}
+              >
+                <span className="material-symbols-outlined text-[20px]">photo_camera</span>
+                <span>{language === "ms" ? "Ambil semula" : "Retake"}</span>
+              </button>
+            )}
             <button
               type="button"
               className="btn-secondary"
               onClick={() => fileInputRef.current?.click()}
             >
-              <span className="material-symbols-outlined text-[20px]">upload</span>
-              <span>{language === "ms" ? "Pilih lain" : "Choose other"}</span>
+              <span className="material-symbols-outlined text-[20px]">upload_file</span>
+              <span>{language === "ms" ? "Tukar imej" : "Change image"}</span>
             </button>
           </div>
         </div>
@@ -103,19 +119,34 @@ export function UploadBox({ imageFile, previewUrl, onImageSelected, onImageRemov
           }}
           onDragLeave={() => setIsDragOver(false)}
           onDrop={onDrop}
+          onClick={() => {
+            if (isMobile) {
+              cameraInputRef.current?.click();
+            } else {
+              fileInputRef.current?.click();
+            }
+          }}
         >
           <div className="upload-icon-bubble">
-            <span className="material-symbols-outlined text-[32px]">photo_camera</span>
+            <span className="material-symbols-outlined text-[36px]">
+              {isMobile ? "photo_camera" : "cloud_upload"}
+            </span>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             <h2 className="text-headline-sm" style={{ color: "var(--text)" }}>
-              {language === "ms" ? "Imbas nutrisi & ramuan" : "Scan nutrition & ingredients"}
+              {isMobile
+                ? language === "ms" ? "Ambil Foto Label Makanan" : "Snap a Food Label"
+                : language === "ms" ? "Muat Naik Label Makanan" : "Upload Food Label"}
             </h2>
-            <p className="text-body-md" style={{ color: "var(--muted)" }}>
-              {language === "ms"
-                ? "Halakan kamera ke bahagian belakang bungkusan atau pilih foto dari telefon anda."
-                : "Point your camera at the back of any packaged food or choose a photo from your phone."}
+            <p className="text-body-md" style={{ color: "var(--muted)", maxWidth: "340px", margin: "0 auto" }}>
+              {isMobile
+                ? language === "ms"
+                  ? "Halakan kamera telefon anda ke panel nutrisi & senarai ramuan."
+                  : "Point your phone camera at the nutrition facts and ingredient list."
+                : language === "ms"
+                  ? "Seret & lepas foto label ke sini, atau klik untuk memilih fail."
+                  : "Drag and drop your label photo here, or click to browse files."}
             </p>
           </div>
 
@@ -124,33 +155,53 @@ export function UploadBox({ imageFile, previewUrl, onImageSelected, onImageRemov
               style={{
                 backgroundColor: "var(--red-bg)",
                 color: "var(--red-text)",
-                padding: "8px 12px",
+                padding: "8px 14px",
                 borderRadius: "var(--radius-sm)",
-                fontSize: "14px"
+                fontSize: "14px",
+                fontWeight: 500
               }}
             >
               {errorMessage}
             </div>
           )}
 
-          <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => cameraInputRef.current?.click()}
-            >
-              <span className="material-symbols-outlined text-[20px]">photo_camera</span>
-              <span>{language === "ms" ? "Ambil foto" : "Take photo"}</span>
-            </button>
+          <div
+            style={{ width: "100%", display: "flex", flexDirection: "column", gap: "10px", marginTop: "4px" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {isMobile ? (
+              <>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => cameraInputRef.current?.click()}
+                >
+                  <span className="material-symbols-outlined text-[20px]">photo_camera</span>
+                  <span>{language === "ms" ? "Buka Kamera" : "Take Photo"}</span>
+                </button>
 
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <span className="material-symbols-outlined text-[20px]">upload</span>
-              <span>{language === "ms" ? "Muat naik imej" : "Upload image"}</span>
-            </button>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <span className="material-symbols-outlined text-[20px]">photo_library</span>
+                  <span>{language === "ms" ? "Pilih dari Galeri" : "Choose from Gallery"}</span>
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <span className="material-symbols-outlined text-[20px]">folder_open</span>
+                <span>{language === "ms" ? "Pilih Fail Foto" : "Browse Image Files"}</span>
+              </button>
+            )}
+            <span style={{ fontSize: "12px", color: "var(--muted)" }}>
+              {language === "ms" ? "Menyokong JPEG, PNG, WEBP (maks 8MB)" : "Supports JPEG, PNG, WebP (max 8MB)"}
+            </span>
           </div>
         </div>
       )}

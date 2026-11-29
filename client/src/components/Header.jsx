@@ -15,44 +15,60 @@ export function Header({ language, setLanguage, onBack, showBack = false, profil
               <span className="material-symbols-outlined text-[22px]">arrow_back</span>
             </button>
           )}
-          <div className="logo-icon" aria-hidden="true">
-            <svg
-              className="w-6 h-6"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M21 21l-4.35-4.35"></path>
-              <path d="M11 8c1.8 0 3 1.2 3 3-1.8 0-3-1.2-3-3z"></path>
-            </svg>
-          </div>
-          <span className="logo-text">Label Lens</span>
-        </div>
 
-        {profileLabel && showBack ? (
-          <span
+          {/* Generated Label Lens Logo */}
+          <div
             style={{
-              display: "inline-flex",
+              width: "44px",
+              height: "44px",
+              borderRadius: "12px",
+              overflow: "hidden",
+              boxShadow: "0 2px 8px rgba(31, 111, 74, 0.2)",
+              display: "flex",
               alignItems: "center",
-              gap: "4px",
-              padding: "4px 12px",
-              borderRadius: "var(--radius-pill)",
-              backgroundColor: "var(--primary-tint)",
-              color: "var(--primary)",
-              fontSize: "13px",
-              fontWeight: 600
+              justifyContent: "center",
+              backgroundColor: "var(--primary)"
             }}
           >
-            <span className="material-symbols-outlined text-[16px]">person</span>
-            <span>{profileLabel}</span>
-          </span>
-        ) : (
+            <img
+              src="/logo.png"
+              alt="Label Lens Logo"
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              onError={(e) => {
+                // Fallback to SVG if image fails
+                e.target.style.display = "none";
+              }}
+            />
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span className="logo-text">Label Lens</span>
+            <span style={{ fontSize: "11px", color: "var(--muted)", fontWeight: 500, letterSpacing: "0.2px" }}>
+              FOOD LABEL SCANNER
+            </span>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          {profileLabel && showBack && (
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "4px",
+                padding: "6px 14px",
+                borderRadius: "var(--radius-pill)",
+                backgroundColor: "var(--primary-tint)",
+                color: "var(--primary)",
+                fontSize: "13px",
+                fontWeight: 600
+              }}
+            >
+              <span className="material-symbols-outlined text-[16px]">person</span>
+              <span>{profileLabel}</span>
+            </span>
+          )}
+
           <div className="lang-toggle" role="group" aria-label="Language selection">
             <button
               type="button"
@@ -71,11 +87,11 @@ export function Header({ language, setLanguage, onBack, showBack = false, profil
               BM
             </button>
           </div>
-        )}
+        </div>
       </div>
 
       {!showBack && (
-        <p style={{ color: "var(--muted)", fontSize: "16px" }}>
+        <p style={{ color: "var(--muted)", fontSize: "16px", marginTop: "2px" }}>
           {language === "ms"
             ? "Imbas label makanan. Dapatkan rumusan jujur & peribadi."
             : "Snap a food label. Get an honest verdict."}

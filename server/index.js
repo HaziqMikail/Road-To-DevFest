@@ -9,7 +9,7 @@ import { analyzeLabelImage } from "./gemini.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load .env from project root or server dir
+// Load .env from project root or server directory
 dotenv.config({ path: path.resolve(__dirname, "../.env") });
 dotenv.config();
 
@@ -19,17 +19,18 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
-// Configure multer for memory storage, 8MB max
+// Configure multer with memory storage and 8MB file size limit
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
     fileSize: 8 * 1024 * 1024 // 8 MB max
   },
   fileFilter: (req, file, cb) => {
-    if (file.mimetype.startsWith("image/")) {
+    const allowedMimes = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
+    if (allowedMimes.includes(file.mimetype) || file.mimetype.startsWith("image/")) {
       cb(null, true);
     } else {
-      cb(new Error("Only image files (JPEG, PNG, WEBP) are supported."));
+      cb(new Error("UNSUPPORTED_FILE_TYPE: Only JPEG, PNG, and WebP images are supported."));
     }
   }
 });
@@ -39,25 +40,56 @@ app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
     app: "Label Lens API",
-    geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
-    model: process.env.GEMINI_MODEL || "gemini-2.5-flash"
+    geminiConfigured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== "your_gemini_api_key_here"),
+    model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+    timestamp: new Date().toISOString()
   });
 });
 
-// Primary label analysis endpoint
-app.post("/api/analyze", upload.single("image"), async (req, res) => {
+// Middleware for multipart upload with error handling
+const handleUpload = (req, res, next) => {
+  upload.single("image")(req, res, (err) => {
+    if (err instanceof multer.MulterError) {
+      if (err.code === "LIMIT_FILE_SIZE") {
+        return res.status(400).json({
+          error: "Photo is too large (maximum 8MB). Please choose a smaller photo.",
+          code: "FILE_TOO_LARGE"
+        });
+      }
+      return res.status(400).json({
+        error: `Upload error: ${err.message}`,
+        code: "UPLOAD_ERROR"
+      });
+    } else if (err) {
+      return res.status(400).json({
+        error: err.message || "Invalid file uploaded.",
+        code: "INVALID_FILE"
+      });
+    }
+    next();
+  });
+};
+
+// Primary label analysis route
+app.post("/api/analyze", handleUpload, async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({
-        error: "Missing image file. Please upload a label photo."
+        error: "Missing image file. Please capture or upload a food label photo.",
+        code: "NO_FILE"
       });
     }
 
     const { profile = "general", allergies = "", language = "en" } = req.body;
 
-    console.log(`[API] Analyzing label: size=${req.file.size} bytes, profile=${profile}, lang=${language}`);
+    console.log(`[API /analyze] Received image: ${req.file.size} bytes (${req.file.mimetype}), profile: ${profile}, lang: ${language}`);
 
-    const result = await analyzeLabelImage({
+    // Set 35s timeout promise to prevent hanging requests
+    const timeoutPromise = new Promise((_, reject) => {
+      setTimeout(() => reject(new Error("REQUEST_TIMEOUT: Analysis took too long. Please try again with a clearer photo.")), 35000);
+    });
+
+    const analysisPromise = analyzeLabelImage({
       imageBuffer: req.file.buffer,
       mimeType: req.file.mimetype,
       profile,
@@ -65,17 +97,49 @@ app.post("/api/analyze", upload.single("image"), async (req, res) => {
       language
     });
 
+    const result = await Promise.race([analysisPromise, timeoutPromise]);
+
     return res.json(result);
   } catch (error) {
-    console.error("[API Error]", error);
+    console.error("[API Error /analyze]", error);
+
+    const errorMessage = error.message || "";
+
+    if (errorMessage.includes("REQUEST_TIMEOUT")) {
+      return res.status(504).json({
+        error: "The analysis request timed out. Please try again with a clear, well-lit photo.",
+        code: "TIMEOUT"
+      });
+    }
+
+    if (errorMessage.includes("429") || errorMessage.includes("RESOURCE_EXHAUSTED")) {
+      return res.status(429).json({
+        error: "Gemini API rate limit reached. Please wait a moment and try again.",
+        code: "RATE_LIMITED"
+      });
+    }
+
+    if (errorMessage.includes("API_KEY_INVALID") || errorMessage.includes("PERMISSION_DENIED")) {
+      return res.status(401).json({
+        error: "Invalid or unauthorized Gemini API key. Please check GEMINI_API_KEY in your server configuration.",
+        code: "AUTH_ERROR"
+      });
+    }
+
     return res.status(500).json({
-      error: error.message || "Failed to analyze food label."
+      error: error.message || "Failed to analyze food label.",
+      code: "SERVER_ERROR"
     });
   }
 });
 
+// 404 handler
+app.use((req, res) => {
+  res.status(404).json({ error: "Endpoint not found." });
+});
+
 app.listen(PORT, () => {
   console.log(`Label Lens server running on http://localhost:${PORT}`);
-  console.log(`Gemini API Key configured: ${Boolean(process.env.GEMINI_API_KEY)}`);
-  console.log(`Model: ${process.env.GEMINI_MODEL || "gemini-2.5-flash"}`);
+  console.log(`Gemini Key configured: ${Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== "your_gemini_api_key_here")}`);
+  console.log(`Default Model: ${process.env.GEMINI_MODEL || "gemini-2.5-flash"}`);
 });

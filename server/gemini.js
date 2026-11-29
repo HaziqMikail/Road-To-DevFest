@@ -11,7 +11,7 @@ function getMockDemoData(profile = "general", language = "en") {
     return {
       readable: true,
       confidence: "high",
-      productName: isMs ? "Kuster Oat Rangup Madu" : "Honey Crunch Oat Clusters",
+      productName: isMs ? "Kluster Oat Rangup Madu" : "Honey Crunch Oat Clusters",
       nutrition: {
         servingSize: "45g",
         servingsPerContainer: 10,
@@ -199,25 +199,28 @@ export async function analyzeLabelImage({ imageBuffer, mimeType, profile, allerg
   const ai = new GoogleGenAI({ apiKey });
 
   const promptText = `
-Analyze this food label photo carefully.
+You are an expert, meticulous food label analyst.
+
+CRITICAL SAFETY & ACCURACY PRINCIPLE:
+It is strictly better to return null (or "not sure") than to guess, approximate, or provide inaccurate information. Never invent numbers. If a nutrient row or ingredient is partially cut off, folded, blurred, or ambiguous, return null for that field.
 
 Target User Profile: ${profile || "general"}
 User Specific Allergies: ${allergies || "none stated"}
 Explanation Language: ${language === "ms" ? "Bahasa Melayu" : "English"}
 
-Profile Guidelines for Verdict & Flagging:
-- general: Balanced diet. Caution on high sugars (>15g/serving), high sodium (>400mg), high saturated fat (>4g), or ultra-processed chemical additives.
-- diabetic: Strict scrutiny on total sugars and carbohydrates. Red verdict if sugars > 10g or added sugar in top 3 ingredients.
-- child: Flag artificial food dyes, excessive sugar (>10g), caffeine, high sodium.
-- low_sodium: Strict scrutiny on sodium. Red verdict if sodium > 400mg per serving; caution if > 200mg.
-- halal: Flag animal-derived ingredients (gelatin, enzymes, non-plant E471, mono-diglycerides, carmine/E120) and alcohol. Note JAKIM verification.
+Profile Specific Guidelines:
+- general: Balanced assessment. Flag high sugar (>15g/serving), high sodium (>400mg), excessive saturated fat (>4g), or chemical additives.
+- diabetic: Scrutinize sugars and total carbs. Red verdict if sugars > 10g or added sugar is in top 3 ingredients.
+- child: Scrutinize artificial food dyes, excessive sugar (>10g), caffeine, and sodium.
+- low_sodium: Scrutinize sodium. Red if sodium > 400mg per serving; caution if > 200mg.
+- halal: Check for animal-derived ingredients (gelatin, animal rennet, pepsin, carmine/E120, non-plant E471) or alcohol. Always note official JAKIM verification.
 - allergy: Scrutinize label for the user's specific allergens: ${allergies || "any declared allergens"}. Red verdict if user's allergy is found in 'contains' or 'may contain'.
 
 Model Rules:
-1. Return null for any nutrition value that is not clearly readable. NEVER guess or invent numbers.
-2. If image is not a food label or too blurry to read, return readable=false, confidence="low".
+1. Return null for any value that is not clearly readable. Never guess numbers.
+2. If image is not a food label or text is completely unreadable, return readable=false with confidence="low".
 3. Assign level "ok", "caution", or "avoid" to ingredients.
-4. Verdict color must be "green", "yellow", or "red" with a concise one-line summary and a real healthier swap suggestion.
+4. Color must be "green", "yellow", or "red" with a concise one-line summary and a real healthier swap suggestion.
 5. All text in summary, reasons, swap, and notes must be in ${language === "ms" ? "Bahasa Melayu" : "English"}.
 `;
 
@@ -243,7 +246,7 @@ Model Rules:
     ],
     config: {
       systemInstruction:
-        "You are a careful, trustworthy food label reader. Extract only what is clearly visible; return null for unreadable values; never invent numbers. Explain ingredient concerns in plain, non-alarmist language. This is general guidance, not medical advice.",
+        "You are a careful, trustworthy food label reader. Extract only what is clearly visible; return null for unreadable values; never invent numbers. It is always better to indicate uncertainty than give a wrong answer. This is general guidance, not medical advice.",
       responseMimeType: "application/json",
       responseSchema: responseSchema,
       temperature: 0.1
