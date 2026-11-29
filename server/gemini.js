@@ -310,7 +310,13 @@ export async function analyzeLabelImage({ imageBuffer, mimeType, profile, allerg
 
   if (!apiKey || apiKey.trim() === "" || apiKey === "your_gemini_api_key_here") {
     console.warn("[Gemini] GEMINI_API_KEY not set in .env. Returning realistic Stitch demo data for profile:", profile);
-    return getMockDemoData(profile, language);
+    // Pacing delay (2.5s) so the scanning animation, progress bar, and checklist display naturally
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    const demoData = getMockDemoData(profile, language);
+    demoData._fallbackNotice = language === "ms"
+      ? "Kunci GEMINI_API_KEY belum ditetapkan pada pelayan Cloud Run. Memaparkan data rujukan demo. Sila tetapkan pemboleh ubah GEMINI_API_KEY untuk analisis AI sebenar."
+      : "GEMINI_API_KEY is not configured on Cloud Run. Displaying reference demo data. Set GEMINI_API_KEY in Cloud Run variables for live AI vision.";
+    return demoData;
   }
 
   const primaryModel = process.env.GEMINI_MODEL || DEFAULT_MODEL;
