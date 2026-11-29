@@ -1,21 +1,21 @@
 import React, { useEffect, useState } from "react";
 
 export function ScanningState({ previewUrl, onCancel, language, profileLabel }) {
-  const [stepIndex, setStepIndex] = useState(0);
+  const [progress, setProgress] = useState(8);
   const [tipIndex, setTipIndex] = useState(0);
 
   const stepsEn = [
-    { text: "Detecting label & checking text clarity", percent: 25 },
-    { text: "Reading nutrition facts & sugar content", percent: 55 },
-    { text: "Screening ingredients, additives & allergens", percent: 80 },
-    { text: "Tailoring personalized health verdict", percent: 95 }
+    { text: "Detecting label & checking text clarity" },
+    { text: "Reading nutrition facts & sugar content" },
+    { text: "Screening ingredients, additives & allergens" },
+    { text: "Tailoring personalized health verdict" }
   ];
 
   const stepsMs = [
-    { text: "Mengesan label & menyemak kejelasan teks", percent: 25 },
-    { text: "Membaca fakta nutrisi & kandungan gula", percent: 55 },
-    { text: "Menyaring ramuan, aditif & alergen", percent: 80 },
-    { text: "Menyiapkan rumusan kesihatan peribadi", percent: 95 }
+    { text: "Mengesan label & menyemak kejelasan teks" },
+    { text: "Membaca fakta nutrisi & kandungan gula" },
+    { text: "Menyaring ramuan, aditif & alergen" },
+    { text: "Menyiapkan rumusan kesihatan peribadi" }
   ];
 
   const tipsEn = [
@@ -36,21 +36,35 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
   const tips = language === "ms" ? tipsMs : tipsEn;
 
   useEffect(() => {
-    const stepTimer = setInterval(() => {
-      setStepIndex((prev) => (prev < steps.length - 1 ? prev + 1 : prev));
-    }, 2000);
+    const startTime = Date.now();
+    const progressTimer = setInterval(() => {
+      const elapsed = (Date.now() - startTime) / 1000;
+      let target = 8;
+      if (elapsed < 2) {
+        target = 8 + (elapsed / 2) * 37; // 8% -> 45%
+      } else if (elapsed < 5) {
+        target = 45 + ((elapsed - 2) / 3) * 30; // 45% -> 75%
+      } else if (elapsed < 12) {
+        target = 75 + ((elapsed - 5) / 7) * 18; // 75% -> 93%
+      } else {
+        target = 93 + Math.min(3, ((elapsed - 12) / 10) * 3); // 93% -> 96%
+      }
+      setProgress(Math.min(96, Math.max(8, target)));
+    }, 50);
 
     const tipTimer = setInterval(() => {
       setTipIndex((prev) => (prev + 1) % tips.length);
     }, 3500);
 
     return () => {
-      clearInterval(stepTimer);
+      clearInterval(progressTimer);
       clearInterval(tipTimer);
     };
-  }, [steps.length, tips.length]);
+  }, [tips.length]);
 
+  const stepIndex = progress < 30 ? 0 : progress < 60 ? 1 : progress < 85 ? 2 : 3;
   const currentStep = steps[stepIndex];
+  const roundedPercent = Math.round(progress);
 
   return (
     <div className="animate-fade-in" style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -97,80 +111,6 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
                 </span>
               </div>
             )}
-
-            {/* Subtle dark tint to make scan beam pop */}
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                backgroundColor: "rgba(31, 41, 51, 0.25)",
-                pointerEvents: "none"
-              }}
-            />
-
-            {/* Glowing Laser Scan Beam */}
-            <div
-              aria-hidden="true"
-              className="animate-scan-beam"
-              style={{
-                position: "absolute",
-                left: "8px",
-                right: "8px",
-                top: "0",
-                height: "4px",
-                borderRadius: "var(--radius-pill)",
-                backgroundColor: "#2ECC71",
-                boxShadow: "0 0 20px 6px rgba(46, 204, 113, 0.75), 0 0 40px 12px rgba(31, 111, 74, 0.5)",
-                pointerEvents: "none",
-                zIndex: 2
-              }}
-            />
-
-            {/* Trailing Laser Glow Sweep */}
-            <div
-              aria-hidden="true"
-              className="animate-laser-sweep"
-              style={{
-                position: "absolute",
-                left: "8px",
-                right: "8px",
-                top: "0",
-                height: "40px",
-                background: "linear-gradient(180deg, rgba(46, 204, 113, 0.35) 0%, rgba(46, 204, 113, 0) 100%)",
-                pointerEvents: "none",
-                zIndex: 2
-              }}
-            />
-
-            {/* Center Focus Reticle / Crosshair */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                top: "50%",
-                left: "50%",
-                transform: "translate(-50%, -50%)",
-                width: "44px",
-                height: "44px",
-                border: "1.5px dashed rgba(255, 255, 255, 0.7)",
-                borderRadius: "50%",
-                pointerEvents: "none",
-                zIndex: 2,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center"
-              }}
-            >
-              <div
-                style={{
-                  width: "6px",
-                  height: "6px",
-                  borderRadius: "50%",
-                  backgroundColor: "#2ECC71",
-                  boxShadow: "0 0 10px #2ECC71"
-                }}
-              />
-            </div>
 
             {/* Corner Framing Guides */}
             <div
@@ -225,28 +165,29 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
           </p>
         </div>
 
-        {/* Progress Bar with Shimmer Animation */}
+        {/* Progress Bar with Moving Animated Stripes */}
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           <div
             role="progressbar"
-            aria-valuenow={currentStep.percent}
+            aria-valuenow={roundedPercent}
             aria-valuemin="0"
             aria-valuemax="100"
             style={{
               width: "100%",
-              height: "10px",
+              height: "12px",
               borderRadius: "var(--radius-pill)",
               backgroundColor: "var(--primary-tint)",
-              overflow: "hidden"
+              overflow: "hidden",
+              position: "relative"
             }}
           >
             <div
-              className="animate-progress-shimmer"
+              className="animate-progress-stripes"
               style={{
                 height: "100%",
-                width: `${currentStep.percent}%`,
+                width: `${roundedPercent}%`,
                 borderRadius: "var(--radius-pill)",
-                transition: "width 500ms cubic-bezier(0.4, 0, 0.2, 1)"
+                transition: "width 100ms linear"
               }}
             />
           </div>
@@ -260,7 +201,7 @@ export function ScanningState({ previewUrl, onCancel, language, profileLabel }) 
           >
             <span>{language === "ms" ? "Kemajuan analisis" : "Analysis progress"}</span>
             <span className="tabular-nums" style={{ color: "var(--primary)", fontWeight: 700 }}>
-              {currentStep.percent}%
+              {roundedPercent}%
             </span>
           </div>
         </div>

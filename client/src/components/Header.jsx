@@ -44,7 +44,7 @@ export function Header({ language, setLanguage, onBack, showBack = false, profil
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span className="logo-text">Label Lens</span>
             <span style={{ fontSize: "11px", color: "var(--muted)", fontWeight: 500, letterSpacing: "0.2px" }}>
-              FOOD LABEL SCANNER
+              {language === "ms" ? "PENGIMBAS LABEL MAKANAN" : "FOOD LABEL SCANNER"}
             </span>
           </div>
         </div>

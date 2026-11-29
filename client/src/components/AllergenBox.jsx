@@ -1,15 +1,50 @@
 import React from "react";
 
+const ALLERGEN_MS_MAP = {
+  wheat: "gandum",
+  egg: "telur",
+  eggs: "telur",
+  milk: "susu",
+  dairy: "tenusu",
+  soy: "soya",
+  soybean: "kacang soya",
+  soybeans: "kacang soya",
+  peanut: "kacang tanah",
+  peanuts: "kacang tanah",
+  "tree nut": "kacang pokok",
+  "tree nuts": "kacang pokok",
+  almond: "badam",
+  almonds: "badam",
+  fish: "ikan",
+  shellfish: "makanan laut bercangkerang",
+  crustacean: "krustasea",
+  crustaceans: "krustasea",
+  sesame: "bijan",
+  gluten: "gluten",
+  mustard: "biji sawi",
+  celery: "saderi",
+  sulfites: "sulfit",
+  sulphites: "sulfit"
+};
+
+function formatAllergen(name, language) {
+  if (language !== "ms" || !name) return name;
+  const lower = name.trim().toLowerCase();
+  return ALLERGEN_MS_MAP[lower] || name;
+}
+
 export function AllergenBox({ allergens, language }) {
   if (!allergens) return null;
 
-  const contains = allergens.contains || [];
-  const mayContain = allergens.mayContain || [];
+  const rawContains = allergens.contains || [];
+  const rawMayContain = allergens.mayContain || [];
 
-  if (contains.length === 0 && mayContain.length === 0) {
+  if (rawContains.length === 0 && rawMayContain.length === 0) {
     return null;
   }
 
+  const contains = rawContains.map((item) => formatAllergen(item, language));
+  const mayContain = rawMayContain.map((item) => formatAllergen(item, language));
   const hasAllergens = contains.length > 0;
 
   return (

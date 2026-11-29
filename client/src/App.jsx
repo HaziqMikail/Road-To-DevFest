@@ -13,6 +13,19 @@ import { RetakeCard } from "./components/RetakeCard.jsx";
 import { Disclaimer } from "./components/Disclaimer.jsx";
 import { analyzeLabel } from "./api.js";
 
+const COMMON_PRODUCT_NAMES_MS = {
+  "honey crunch oat clusters": "Kluster Oat Rangup Madu",
+  "nutty superfood granola": "Granola Campuran Kacang & Biji",
+  "wheat savory crackers": "Biskut Gandum Masin"
+};
+
+function formatProductName(name, language) {
+  if (!name) return language === "ms" ? "Label Makanan" : "Food Nutrition Label";
+  if (language !== "ms") return name;
+  const lower = name.trim().toLowerCase();
+  return COMMON_PRODUCT_NAMES_MS[lower] || name;
+}
+
 export default function App() {
   const [screen, setScreen] = useState("home"); // "home" | "scanning" | "results" | "retake"
   const [language, setLanguage] = useState("en");
@@ -297,7 +310,7 @@ export default function App() {
                   {language === "ms" ? "Produk Diimbas" : "Scanned Product"}
                 </p>
                 <h1 className="text-headline-md" style={{ color: "var(--text)" }}>
-                  {result.productName || (language === "ms" ? "Label Makanan" : "Food Nutrition Label")}
+                  {formatProductName(result.productName, language)}
                 </h1>
               </div>
 

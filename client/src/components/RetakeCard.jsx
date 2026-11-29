@@ -56,7 +56,7 @@ export function RetakeCard({ previewUrl, onRetake, onUploadOther, language }) {
           >
             <img
               src={previewUrl}
-              alt="Unclear label preview"
+              alt={language === "ms" ? "Pratonton label kurang jelas" : "Unclear label preview"}
               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
             />
           </div>

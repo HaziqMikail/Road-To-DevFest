@@ -212,7 +212,17 @@ It is strictly better to return null (or "not sure") than to guess, approximate,
 
 Target User Profile: ${profile || "general"}
 User Specific Allergies: ${allergies || "none stated"}
-Explanation Language: ${language === "ms" ? "Bahasa Melayu" : "English"}
+Target Output Language: ${language === "ms" ? "Bahasa Melayu" : "English"}
+
+${
+  language === "ms"
+    ? `SYARAT BAHASA KETAT (BAHASA MELAYU):
+Pengguna telah memilih Bahasa Melayu. KESELURUHAN teks yang anda jana (termasuk productName, verdict.summary, verdict.swap, ingredients[].name, ingredients[].reason, allergens.contains, allergens.mayContain, halalCheck.note, dan disclaimer) MESTI dihasilkan dalam Bahasa Melayu yang fasih dan mesra pengguna.
+JANGAN campurkan Bahasa Inggeris dalam penjelasan atau rumusan.
+Sekiranya foto bukan label makanan atau kabur, berikan rumusan dan cadangan dalam Bahasa Melayu (cth: "Tiada label makanan yang boleh dibaca dikesan pada foto ini.")`
+    : `LANGUAGE REQUIREMENT:
+All explanation, summary, reasons, swap, notes, and disclaimer must be in clear English.`
+}
 
 Profile Specific Guidelines:
 - general: Balanced assessment. Flag high sugar (>15g/serving), high sodium (>400mg), excessive saturated fat (>4g), or chemical additives.
@@ -227,7 +237,7 @@ Model Rules:
 2. If image is not a food label or text is completely unreadable, return readable=false with confidence="low".
 3. Assign level "ok", "caution", or "avoid" to ingredients.
 4. Color must be "green", "yellow", or "red" with a concise one-line summary and a real healthier swap suggestion.
-5. All text in summary, reasons, swap, and notes must be in ${language === "ms" ? "Bahasa Melayu" : "English"}.
+5. All text output must strictly match ${language === "ms" ? "Bahasa Melayu" : "English"}.
 `;
 
   const base64Data = imageBuffer.toString("base64");
@@ -260,7 +270,9 @@ Model Rules:
         ],
         config: {
           systemInstruction:
-            "You are a careful, trustworthy food label reader. Extract only what is clearly visible; return null for unreadable values; never invent numbers. It is always better to indicate uncertainty than give a wrong answer. This is general guidance, not medical advice.",
+            language === "ms"
+              ? "Anda adalah pembaca label makanan yang teliti dan boleh dipercayai. Ekstrak hanya apa yang kelihatan jelas; kembalikan null untuk nilai yang tidak boleh dibaca; jangan sesekali mereka nombor. Semua teks penjelasan, nama produk, sebab, rumusan, dan nota MESTI dalam Bahasa Melayu. Ini adalah panduan am, bukan nasihat perubatan."
+              : "You are a careful, trustworthy food label reader. Extract only what is clearly visible; return null for unreadable values; never invent numbers. It is always better to indicate uncertainty than give a wrong answer. All text must be in English. This is general guidance, not medical advice.",
           responseMimeType: "application/json",
           responseSchema: responseSchema,
           temperature: 0.1
