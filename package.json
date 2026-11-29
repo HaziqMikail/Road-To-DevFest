@@ -2,6 +2,7 @@
   "name": "label-lens",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Label Lens - Snap a food label. Get an honest verdict.",
   "scripts": {
     "dev": "concurrently -n \"SERVER,CLIENT\" -c \"blue,green\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
@@ -10,6 +11,13 @@
     "build": "npm --prefix client run build",
     "start": "node server/index.js",
     "install:all": "npm install && npm --prefix server install && npm --prefix client install"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

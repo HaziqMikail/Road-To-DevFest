@@ -1,5 +1,61 @@
 import React, { useRef, useState, useEffect } from "react";
 
+async function optimizeImageFile(file) {
+  // If image is already under 2MB, no compression needed
+  if (file.size <= 2 * 1024 * 1024) {
+    return file;
+  }
+
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX_DIM = 1920;
+        let width = img.width;
+        let height = img.height;
+
+        if (width > MAX_DIM || height > MAX_DIM) {
+          if (width > height) {
+            height = Math.round((height * MAX_DIM) / width);
+            width = MAX_DIM;
+          } else {
+            width = Math.round((width * MAX_DIM) / height);
+            height = MAX_DIM;
+          }
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              resolve(file);
+              return;
+            }
+            const cleanName = file.name.replace(/\.[^.]+$/, ".jpg");
+            const optimized = new File([blob], cleanName, {
+              type: "image/jpeg",
+              lastModified: Date.now()
+            });
+            resolve(optimized);
+          },
+          "image/jpeg",
+          0.85
+        );
+      };
+      img.onerror = () => resolve(file);
+      img.src = e.target.result;
+    };
+    reader.onerror = () => resolve(file);
+    reader.readAsDataURL(file);
+  });
+}
+
 export function UploadBox({ previewUrl, onImageSelected, onImageRemoved, language }) {
   const cameraInputRef = useRef(null);
   const fileInputRef = useRef(null);
@@ -19,7 +75,7 @@ export function UploadBox({ previewUrl, onImageSelected, onImageRemoved, languag
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  const handleFile = (file) => {
+  const handleFile = async (file) => {
     setErrorMessage("");
     if (!file) return;
 
@@ -32,16 +88,20 @@ export function UploadBox({ previewUrl, onImageSelected, onImageRemoved, languag
       return;
     }
 
-    if (file.size > 8 * 1024 * 1024) {
-      setErrorMessage(
-        language === "ms"
-          ? "Saiz fail melebihi 8MB. Sila pilih foto yang lebih kecil."
-          : "File size exceeds 8MB. Please choose a smaller photo."
-      );
-      return;
+    try {
+      const readyFile = await optimizeImageFile(file);
+      if (readyFile.size > 8 * 1024 * 1024) {
+        setErrorMessage(
+          language === "ms"
+            ? "Saiz fail melebihi 8MB. Sila pilih foto yang lebih kecil."
+            : "File size exceeds 8MB. Please choose a smaller photo."
+        );
+        return;
+      }
+      onImageSelected(readyFile);
+    } catch {
+      onImageSelected(file);
     }
-
-    onImageSelected(file);
   };
 
   const onDrop = (e) => {

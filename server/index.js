@@ -27,7 +27,7 @@ const upload = multer({
   },
   fileFilter: (req, file, cb) => {
     const allowedMimes = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
-    if (allowedMimes.includes(file.mimetype) || file.mimetype.startsWith("image/")) {
+    if (allowedMimes.includes(file.mimetype)) {
       cb(null, true);
     } else {
       cb(new Error("UNSUPPORTED_FILE_TYPE: Only JPEG, PNG, and WebP images are supported."));
@@ -35,8 +35,8 @@ const upload = multer({
   }
 });
 
-// Health check endpoint
-app.get("/api/health", (req, res) => {
+// Health check endpoint (supports both /api/health and /health)
+app.get(["/api/health", "/health"], (req, res) => {
   res.json({
     status: "ok",
     app: "Label Lens API",
@@ -70,8 +70,8 @@ const handleUpload = (req, res, next) => {
   });
 };
 
-// Primary label analysis route
-app.post("/api/analyze", handleUpload, async (req, res) => {
+// Primary label analysis route (supports both /api/analyze and /analyze)
+app.post(["/api/analyze", "/analyze"], handleUpload, async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({
@@ -168,12 +168,18 @@ app.use((req, res) => {
   res.status(404).json({ error: "Endpoint not found." });
 });
 
-const server = app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Label Lens server running on http://localhost:${PORT}`);
-  console.log(`Gemini Key configured: ${Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== "your_gemini_api_key_here")}`);
-  console.log(`Default Model: ${process.env.GEMINI_MODEL || "gemini-3.5-flash"}`);
-});
+export default app;
 
-// Ensure keepAlive timeout is longer than proxy timeout (60s) to prevent ECONNRESET/502
-server.keepAliveTimeout = 65000;
-server.headersTimeout = 66000;
+const isDirectRun = process.argv[1] && (process.argv[1].endsWith("server/index.js") || process.argv[1].endsWith("server\\index.js"));
+
+if (isDirectRun && !process.env.VERCEL) {
+  const server = app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Label Lens server running on http://localhost:${PORT}`);
+    console.log(`Gemini Key configured: ${Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== "your_gemini_api_key_here")}`);
+    console.log(`Default Model: ${process.env.GEMINI_MODEL || "gemini-3.5-flash"}`);
+  });
+
+  // Ensure keepAlive timeout is longer than proxy timeout (60s) to prevent ECONNRESET/502
+  server.keepAliveTimeout = 65000;
+  server.headersTimeout = 66000;
+}
