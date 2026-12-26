@@ -13,6 +13,7 @@ import { HalalNote } from "./components/HalalNote.jsx";
 import { RetakeCard } from "./components/RetakeCard.jsx";
 import { Disclaimer } from "./components/Disclaimer.jsx";
 import { analyzeLabel } from "./api.js";
+import { analyzeTextIngredients, enrichAnalysisWithRules } from "./utils/rulesEngine.js";
 import { formatProductName } from "./i18n.js";
 
 export default function App() {
@@ -20,6 +21,8 @@ export default function App() {
   const [language, setLanguage] = useState("en");
   const [profile, setProfile] = useState("general");
   const [allergies, setAllergies] = useState("");
+  const [inputMode, setInputMode] = useState("photo"); // "photo" | "text"
+  const [ingredientText, setIngredientText] = useState("");
   const [imageFile, setImageFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [result, setResult] = useState(null);
@@ -48,20 +51,37 @@ export default function App() {
   };
 
   const handleAnalyze = async () => {
-    if (!imageFile || isAnalyzing) return;
+    if (isAnalyzing) return;
+
+    if (inputMode === "text") {
+      if (!ingredientText.trim()) return;
+      setError(null);
+      const textResult = analyzeTextIngredients({
+        text: ingredientText,
+        profile,
+        allergies,
+        language
+      });
+      setResult(textResult);
+      setScreen("results");
+      return;
+    }
+
+    if (!imageFile) return;
 
     setIsAnalyzing(true);
     setError(null);
     setScreen("scanning");
 
     try {
-      const data = await analyzeLabel({
+      const rawData = await analyzeLabel({
         imageFile,
         profile,
         allergies,
         language
       });
 
+      const data = enrichAnalysisWithRules(rawData, { profile, allergies });
       setResult(data);
 
       if (data.readable === false || data.confidence === "low") {
@@ -196,6 +216,10 @@ export default function App() {
                 previewUrl={previewUrl}
                 onImageSelected={handleImageSelected}
                 onImageRemoved={handleImageRemoved}
+                inputMode={inputMode}
+                onInputModeChange={setInputMode}
+                ingredientText={ingredientText}
+                onIngredientTextChange={setIngredientText}
                 language={language}
               />
             </div>
@@ -215,7 +239,7 @@ export default function App() {
                   type="button"
                   className="btn-primary"
                   onClick={handleAnalyze}
-                  disabled={!imageFile || isAnalyzing}
+                  disabled={(inputMode === "photo" ? !imageFile : !ingredientText.trim()) || isAnalyzing}
                 >
                   {isAnalyzing ? (
                     <>
@@ -225,15 +249,26 @@ export default function App() {
                   ) : (
                     <>
                       <span className="material-symbols-outlined text-[20px]">document_scanner</span>
-                      <span>{language === "ms" ? "Analisis Label Sekarang" : "Analyze Food Label"}</span>
+                      <span>
+                        {inputMode === "text"
+                          ? language === "ms" ? "Analisis Teks Ramuan" : "Analyze Ingredients"
+                          : language === "ms" ? "Analisis Label Sekarang" : "Analyze Food Label"}
+                      </span>
                     </>
                   )}
                 </button>
-                {!imageFile && (
+                {inputMode === "photo" && !imageFile && (
                   <p style={{ fontSize: "12px", color: "var(--muted)", textAlign: "center", marginTop: "8px" }}>
                     {language === "ms"
                       ? "Sila pilih atau muat naik foto label makanan terlebih dahulu."
                       : "Please upload or snap a food label photo above to begin."}
+                  </p>
+                )}
+                {inputMode === "text" && !ingredientText.trim() && (
+                  <p style={{ fontSize: "12px", color: "var(--muted)", textAlign: "center", marginTop: "8px" }}>
+                    {language === "ms"
+                      ? "Tampal senarai ramuan atau pilih contoh pantas di atas."
+                      : "Paste an ingredient list or tap a quick preset above to begin."}
                   </p>
                 )}
               </div>
@@ -346,18 +381,18 @@ export default function App() {
                 <HalalNote halalCheck={result.halalCheck} language={language} />
               </div>
 
-              {/* Right Column: Allergens, Nutrition List, Ingredient Breakdown */}
+              {/* Right Column: Allergens & Nutrition List */}
               <div className="results-col-right">
                 {/* Allergen Highlight Box */}
                 <AllergenBox allergens={result.allergens} language={language} />
 
                 {/* Nutrition Panel (with explicit 'Not Sure' for nulls) */}
                 <NutritionPanel nutrition={result.nutrition} language={language} />
-
-                {/* Flagged Ingredients List */}
-                <IngredientList ingredients={result.ingredients} language={language} />
               </div>
             </div>
+
+            {/* Full-Width Horizontal Ingredients Breakdown on Desktop */}
+            <IngredientList ingredients={result.ingredients} language={language} />
 
             {/* Scan Another Label Action Button */}
             <div style={{ paddingTop: "12px", display: "flex", justifyContent: "center" }}>

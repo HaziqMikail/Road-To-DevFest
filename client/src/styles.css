@@ -1,31 +1,31 @@
 :root {
-  --bg: #FAF7F2;
-  --surface: #FAF7F2;
+  --bg: #F3FAF6;
+  --surface: #F3FAF6;
   --surface-card: #FFFFFF;
-  --primary: #1F6F4A;
-  --primary-hover: #17583A;
-  --primary-tint: #EAF3EE;
-  --on-primary-tint: #1F6F4A;
-  --accent: #F4A340;
-  --text: #1F2933;
-  --muted: #5B6770;
-  --outline: #E4DED3;
-  --border: #E4DED3;
+  --primary: #059669;
+  --primary-hover: #047857;
+  --primary-tint: #ECFDF5;
+  --on-primary-tint: #065F46;
+  --accent: #F59E0B;
+  --text: #0F172A;
+  --muted: #475569;
+  --outline: #D1E7DD;
+  --border: #E2E8F0;
 
-  --green-text: #1B6B2E;
-  --green-bg: #E6F4EA;
-  --yellow-text: #8A5A00;
-  --yellow-bg: #FFF3D1;
-  --red-text: #B3261E;
-  --red-bg: #FCE8E6;
+  --green-text: #065F46;
+  --green-bg: #D1FAE5;
+  --yellow-text: #92400E;
+  --yellow-bg: #FEF3C7;
+  --red-text: #991B1B;
+  --red-bg: #FEE2E2;
 
   --radius-sm: 8px;
   --radius-btn: 12px;
   --radius-card: 16px;
   --radius-pill: 9999px;
 
-  --shadow: 0 2px 8px rgba(31, 41, 51, 0.08);
-  --shadow-lg: 0 4px 16px rgba(31, 41, 51, 0.06);
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 8px 24px rgba(5, 150, 105, 0.08);
 }
 
 *, *::before, *::after {
@@ -35,7 +35,7 @@
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   background-color: var(--bg);
@@ -59,8 +59,8 @@ body {
 }
 
 /* Typography tokens */
-h1, h2, h3, h4, .font-headline {
-  font-family: 'Poppins', sans-serif;
+h1, h2, h3, h4, .font-headline, .logo-text {
+  font-family: 'Outfit', sans-serif;
 }
 
 .text-headline-lg {
@@ -146,6 +146,34 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   transition: max-width 200ms ease-out;
 }
 
+.home-grid,
+.results-grid,
+.results-col-left,
+.results-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Ingredients List (Mobile vertical stack, Desktop horizontal grid) */
+.ingredients-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ingredient-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--outline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ingredient-item:last-child {
+  border-bottom: none;
+}
+
 /* Tablet & Desktop Responsive Layout (>= 768px) */
 @media (min-width: 768px) {
   .app-container {
@@ -172,6 +200,19 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 24px;
+  }
+
+  .ingredients-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+  }
+
+  .ingredient-item {
+    padding: 14px;
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-btn);
+    background-color: var(--surface);
   }
 }
 
@@ -248,7 +289,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 2px 6px rgba(31, 111, 74, 0.25);
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
   transition: background-color 150ms ease-out, transform 100ms ease-out;
 }
 
@@ -690,4 +731,135 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   color: var(--accent);
   flex-shrink: 0;
   filter: drop-shadow(0 1px 2px rgba(244, 163, 64, 0.3));
+}
+
+/* Input Mode Tabs (Photo vs Text/Presets) */
+.input-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--shadow);
+}
+
+.input-mode-tab {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.input-mode-tab:hover:not(.active) {
+  background-color: var(--primary-tint);
+  color: var(--on-primary-tint);
+}
+
+.input-mode-tab.active {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+/* Text / Paste Ingredients Input */
+.text-input-area {
+  width: 100%;
+  min-height: 132px;
+  padding: 12px 14px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid var(--outline);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: #ffffff;
+  resize: vertical;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.text-input-area:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.preset-chip {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--outline);
+  background-color: var(--primary-tint);
+  color: var(--on-primary-tint);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.preset-chip:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+/* Mobile Responsive Refinements */
+@media (max-width: 639px) {
+  .app-container {
+    padding: 16px 14px 24px;
+    gap: 16px;
+  }
+
+  .header-top {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+
+  .logo-text {
+    font-size: 20px;
+  }
+
+  .lang-btn {
+    min-height: 34px;
+    min-width: 34px;
+    padding: 0 10px;
+  }
+
+  .card,
+  .upload-card,
+  .verdict-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .profile-chip {
+    min-height: 40px;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .text-headline-md {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .input-mode-tab {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
 }

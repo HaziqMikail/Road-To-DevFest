@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
 import { analyzeLabelImage } from "./gemini.js";
+import { enrichAnalysisWithRules } from "./rulesEngine.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -101,9 +102,10 @@ app.post(["/api/analyze", "/analyze"], handleUpload, async (req, res) => {
     // Prevent unhandled rejection if timeout triggers before analysis finishes
     analysisPromise.catch(() => {});
 
-    const result = await Promise.race([analysisPromise, timeoutPromise]);
+    const rawResult = await Promise.race([analysisPromise, timeoutPromise]);
     clearTimeout(timer);
 
+    const result = enrichAnalysisWithRules(rawResult, { profile, allergies });
     return res.json(result);
   } catch (error) {
     console.error("[API Error /analyze]", error);

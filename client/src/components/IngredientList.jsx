@@ -34,23 +34,14 @@ export function IngredientList({ ingredients, language }) {
           {language === "ms" ? "Analisis Ramuan" : "Ingredients"}
         </h2>
 
-        <ul style={{ listStyle: "none", display: "flex", flexDirection: "column" }}>
+        <ul className="ingredients-list">
           {ingredients.map((ing, idx) => {
             const level = ing.level?.toLowerCase() || "ok";
             const cfg = badgeConfig[level] || badgeConfig.ok;
             const badgeLabel = language === "ms" ? cfg.labelMs : cfg.labelEn;
 
             return (
-              <li
-                key={idx}
-                style={{
-                  padding: "14px 0",
-                  borderBottom: idx < ingredients.length - 1 ? "1px solid var(--outline)" : "none",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "6px"
-                }}
-              >
+              <li key={idx} className="ingredient-item">
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
                   <span className="text-label-lg" style={{ color: "var(--text)" }}>
                     {getIngredientName(ing, language)}
