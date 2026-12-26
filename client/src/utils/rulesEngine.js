@@ -71,8 +71,28 @@ function parseCustomAllergies(allergies) {
     .filter((s) => s.length >= 2);
 }
 
-function evaluateEntrySeverity(entry, profile) {
+function evaluateEntrySeverity(entry, profile, dietaryRules = [], healthConditions = []) {
   const tags = entry.health_risk_tags || [];
+  const allergens = entry.associated_allergens || [];
+
+  // Multi-select health conditions
+  if (healthConditions.includes("celiac") && (allergens.includes("gluten") || allergens.includes("wheat") || tags.includes("celiac_disease"))) {
+    return "avoid";
+  }
+  if (healthConditions.includes("lactose_intolerance") && (allergens.includes("dairy") || allergens.includes("milk") || tags.includes("lactose_intolerance"))) {
+    return "avoid";
+  }
+
+  // Multi-select dietary rules
+  if (dietaryRules.includes("vegan") && (tags.includes("non_vegan") || tags.includes("insect_derived") || allergens.includes("dairy") || allergens.includes("milk") || allergens.includes("egg") || allergens.includes("fish") || allergens.includes("shellfish"))) {
+    return "avoid";
+  }
+  if (dietaryRules.includes("vegetarian") && (tags.includes("insect_derived") || allergens.includes("fish") || allergens.includes("shellfish"))) {
+    return "avoid";
+  }
+  if ((dietaryRules.includes("halal") || profile === "halal") && (tags.includes("non_vegan") || tags.includes("insect_derived"))) {
+    return "caution";
+  }
 
   if (tags.includes("beneficial_nutrient") || tags.includes("generally_safe")) {
     return "ok";
@@ -186,7 +206,14 @@ function formatRiskReason(entry, level, language) {
 /**
  * Deterministically analyze a raw ingredient text string against ingredients_data.json.
  */
-export function analyzeTextIngredients({ text, profile = "general", allergies = "", language = "en" }) {
+export function analyzeTextIngredients({
+  text,
+  profile = "general",
+  allergies = "",
+  dietaryRules = [],
+  healthConditions = [],
+  language = "en"
+}) {
   const isMs = language === "ms";
   const cleanedText = (text || "")
     .replace(/^(ingredients|ramuan|kandungan)\s*:\s*/i, "")
@@ -213,7 +240,7 @@ export function analyzeTextIngredients({ text, profile = "general", allergies = 
   const ingredients = [];
 
   for (const { entry, matchedTerm } of matchedEntries) {
-    let level = evaluateEntrySeverity(entry, profile);
+    let level = evaluateEntrySeverity(entry, profile, dietaryRules, healthConditions);
 
     // Check custom user allergies against canonical name, aliases, and associated_allergens
     const isCustomHit = customAllergens.some((ca) => {
@@ -379,7 +406,10 @@ export function analyzeTextIngredients({ text, profile = "general", allergies = 
  * Enrich an existing Gemini or RulesEngine result with deterministic checks
  * from ingredients_data.json for the active profile and custom allergies.
  */
-export function enrichAnalysisWithRules(result, { profile = "general", allergies = "" } = {}) {
+export function enrichAnalysisWithRules(
+  result,
+  { profile = "general", allergies = "", dietaryRules = [], healthConditions = [] } = {}
+) {
   if (!result || result.readable === false) return result;
 
   const customAllergens = parseCustomAllergies(allergies);
@@ -400,7 +430,7 @@ export function enrichAnalysisWithRules(result, { profile = "general", allergies
     for (const entry of ingredientsDb) {
       const candidates = [entry.canonical_name, ...(entry.aliases || [])];
       if (candidates.some((term) => matchesTerm(ingText, term))) {
-        const ruleLevel = evaluateEntrySeverity(entry, profile);
+        const ruleLevel = evaluateEntrySeverity(entry, profile, dietaryRules, healthConditions);
         if (ruleLevel === "avoid" || (ruleLevel === "caution" && newLevel === "ok")) {
           newLevel = ruleLevel;
         }

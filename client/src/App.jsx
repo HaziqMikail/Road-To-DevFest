@@ -12,15 +12,29 @@ import { IngredientList } from "./components/IngredientList.jsx";
 import { HalalNote } from "./components/HalalNote.jsx";
 import { RetakeCard } from "./components/RetakeCard.jsx";
 import { Disclaimer } from "./components/Disclaimer.jsx";
+import { HistoryDrawer } from "./components/HistoryDrawer.jsx";
 import { analyzeLabel } from "./api.js";
 import { analyzeTextIngredients, enrichAnalysisWithRules } from "./utils/rulesEngine.js";
+import {
+  loadPreferences,
+  savePreferences,
+  loadHistory,
+  saveScanToHistory,
+  deleteHistoryItem,
+  clearHistory
+} from "./utils/storage.js";
 import { formatProductName } from "./i18n.js";
 
 export default function App() {
+  const [initialPrefs] = useState(() => loadPreferences());
   const [screen, setScreen] = useState("home"); // "home" | "scanning" | "results" | "retake"
-  const [language, setLanguage] = useState("en");
-  const [profile, setProfile] = useState("general");
-  const [allergies, setAllergies] = useState("");
+  const [language, setLanguage] = useState(initialPrefs.language);
+  const [profile, setProfile] = useState(initialPrefs.profile);
+  const [allergies, setAllergies] = useState(initialPrefs.allergies);
+  const [dietaryRules, setDietaryRules] = useState(initialPrefs.dietaryRules);
+  const [healthConditions, setHealthConditions] = useState(initialPrefs.healthConditions);
+  const [history, setHistory] = useState(() => loadHistory());
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [inputMode, setInputMode] = useState("photo"); // "photo" | "text"
   const [ingredientText, setIngredientText] = useState("");
   const [imageFile, setImageFile] = useState(null);
@@ -28,6 +42,11 @@ export default function App() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+
+  // Persist user preferences to localStorage
+  useEffect(() => {
+    savePreferences({ profile, allergies, dietaryRules, healthConditions, language });
+  }, [profile, allergies, dietaryRules, healthConditions, language]);
 
   // Clean up object URLs
   useEffect(() => {
@@ -60,9 +79,21 @@ export default function App() {
         text: ingredientText,
         profile,
         allergies,
+        dietaryRules,
+        healthConditions,
         language
       });
       setResult(textResult);
+      setHistory(
+        saveScanToHistory({
+          result: textResult,
+          profile,
+          allergies,
+          dietaryRules,
+          healthConditions,
+          sourceType: "text"
+        })
+      );
       setScreen("results");
       return;
     }
@@ -81,12 +112,27 @@ export default function App() {
         language
       });
 
-      const data = enrichAnalysisWithRules(rawData, { profile, allergies });
+      const data = enrichAnalysisWithRules(rawData, {
+        profile,
+        allergies,
+        dietaryRules,
+        healthConditions
+      });
       setResult(data);
 
       if (data.readable === false || data.confidence === "low") {
         setScreen("retake");
       } else {
+        setHistory(
+          saveScanToHistory({
+            result: data,
+            profile,
+            allergies,
+            dietaryRules,
+            healthConditions,
+            sourceType: "photo"
+          })
+        );
         setScreen("results");
       }
     } catch (err) {
@@ -114,6 +160,8 @@ export default function App() {
           showBack={screen !== "home"}
           onBack={() => setScreen("home")}
           profileLabel={profileLabel}
+          historyCount={history.length}
+          onOpenHistory={() => setIsHistoryOpen(true)}
         />
 
         {/* Global Error Banner */}
@@ -231,6 +279,10 @@ export default function App() {
                 setProfile={setProfile}
                 allergies={allergies}
                 setAllergies={setAllergies}
+                dietaryRules={dietaryRules}
+                setDietaryRules={setDietaryRules}
+                healthConditions={healthConditions}
+                setHealthConditions={setHealthConditions}
                 language={language}
               />
 
@@ -416,6 +468,27 @@ export default function App() {
         {/* Global Footer Disclaimer */}
         <Disclaimer language={language} />
       </div>
+
+      {/* Local Scan History Drawer */}
+      <HistoryDrawer
+        isOpen={isHistoryOpen}
+        onClose={() => setIsHistoryOpen(false)}
+        history={history}
+        onSelectEntry={(entry) => {
+          const reEvaluated = enrichAnalysisWithRules(entry.result, {
+            profile,
+            allergies,
+            dietaryRules,
+            healthConditions
+          });
+          setResult(reEvaluated);
+          setIsHistoryOpen(false);
+          setScreen("results");
+        }}
+        onDeleteEntry={(id) => setHistory(deleteHistoryItem(id))}
+        onClearAll={() => setHistory(clearHistory())}
+        language={language}
+      />
     </div>
   );
 }

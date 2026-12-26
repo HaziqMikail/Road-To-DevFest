@@ -863,3 +863,158 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     padding: 8px 10px;
   }
 }
+
+/* Multi-select Filter Chips */
+.filter-chip {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-card);
+  color: var(--text);
+  border: 1px solid var(--outline);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 150ms ease-out;
+}
+
+.filter-chip:hover {
+  background-color: var(--primary-tint);
+  border-color: var(--primary);
+}
+
+.filter-chip.active {
+  background-color: var(--primary-tint);
+  color: var(--on-primary-tint);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+/* History Trigger & Drawer */
+.history-trigger-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-card);
+  color: var(--text);
+  border: 1px solid var(--outline);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 150ms ease-out;
+}
+
+.history-trigger-btn:hover {
+  background-color: var(--primary-tint);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.history-count-badge {
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.history-drawer {
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  background-color: var(--surface-card);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: -8px 0 30px rgba(15, 23, 42, 0.15);
+}
+
+.history-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history-drawer-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.history-item {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-btn);
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.history-item-main {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  font-family: inherit;
+}
+
+.history-item-main:hover {
+  background-color: var(--primary-tint);
+}
+
+.history-delete-btn {
+  width: 42px;
+  border: none;
+  border-left: 1px solid var(--outline);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.history-delete-btn:hover {
+  background-color: var(--red-bg);
+  color: var(--red-text);
+}

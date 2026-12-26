@@ -6,3 +6,14 @@ export const PROFILES = [
   { id: "halal", labelEn: "Halal-conscious", labelMs: "Prihatin Halal", icon: "verified" },
   { id: "allergy", labelEn: "Allergies", labelMs: "Alahan", icon: "healing" }
 ];
+
+export const DIETARY_RULES = [
+  { id: "halal", labelEn: "Halal", labelMs: "Halal" },
+  { id: "vegan", labelEn: "Vegan", labelMs: "Vegan" },
+  { id: "vegetarian", labelEn: "Vegetarian", labelMs: "Vegetarian" }
+];
+
+export const HEALTH_CONDITIONS = [
+  { id: "celiac", labelEn: "Celiac / Gluten-free", labelMs: "Seliak / Bebas Gluten" },
+  { id: "lactose_intolerance", labelEn: "Lactose Intolerant", labelMs: "Intoleransi Laktosa" }
+];

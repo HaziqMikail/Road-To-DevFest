@@ -1,6 +1,14 @@
 import React from "react";
 
-export function Header({ language, setLanguage, onBack, showBack = false, profileLabel }) {
+export function Header({
+  language,
+  setLanguage,
+  onBack,
+  showBack = false,
+  profileLabel,
+  historyCount = 0,
+  onOpenHistory
+}) {
   return (
     <header className="app-header">
       <div className="header-top">
@@ -49,7 +57,7 @@ export function Header({ language, setLanguage, onBack, showBack = false, profil
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
           {profileLabel && showBack && (
             <span
               style={{
@@ -67,6 +75,19 @@ export function Header({ language, setLanguage, onBack, showBack = false, profil
               <span className="material-symbols-outlined text-[16px]">person</span>
               <span>{profileLabel}</span>
             </span>
+          )}
+
+          {onOpenHistory && (
+            <button
+              type="button"
+              className="history-trigger-btn"
+              onClick={onOpenHistory}
+              aria-label={language === "ms" ? "Buka sejarah imbasan" : "Open scan history"}
+            >
+              <span className="material-symbols-outlined text-[18px]">history</span>
+              <span>{language === "ms" ? "Sejarah" : "History"}</span>
+              {historyCount > 0 && <span className="history-count-badge">{historyCount}</span>}
+            </button>
           )}
 
           <div className="lang-toggle" role="group" aria-label="Language selection">
